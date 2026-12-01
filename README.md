@@ -19,6 +19,7 @@ Open http://localhost:4173.
 ## Structure
 
 - `dist/index.html`: homepage with a short "set sail" opening intro (plays once per visit, skippable, off for reduced-motion visitors)
+- `dist/services.html`: investment advice, tax planning, wills & estates, retirement planning
 - `dist/about.html`: about the business
 - `dist/learn.html`: learning centre and compound-growth calculator
 - `dist/documents.html`: printable preparation checklists
@@ -45,7 +46,7 @@ Visible mobile navigation, readable text, keyboard focus states, a skip link, op
 
 ## Before public launch
 
-Confirm company information, services and regulatory disclosures, and the "four promises" wording (clear water, no hidden currents, honest forecasts, your hand on the tiller); provide WhatsApp and email details, office suite and visiting hours; replace draft content and supply approved company documents. Educational material is general information, not personalised advice.
+Confirm company information, the four services and how fees work, licensing (FSP number) and regulatory disclosures, and the "four promises" wording (clear water, no hidden currents, honest forecasts, your hand on the tiller); provide WhatsApp and email details, office suite and visiting hours; replace draft content and supply approved company documents. Educational material is general information, not personalised advice.
 
 ## Hosting
 

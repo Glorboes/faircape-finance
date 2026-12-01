@@ -270,6 +270,46 @@
     update();
   });
 
+  /* ---------- Headline rotator: investments, tax, will, retirement ---------- */
+  document.querySelectorAll('[data-rotator]').forEach(function (rot) {
+    var words = rot.querySelectorAll('.rot-word');
+    if (words.length < 2 || reducedMotion.matches) return;
+    var i = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      var current = words[i];
+      i = (i + 1) % words.length;
+      var next = words[i];
+      current.classList.remove('is-on');
+      current.classList.add('is-off');
+      next.classList.remove('is-off');
+      next.classList.add('is-on');
+      setTimeout(function () { current.classList.remove('is-off'); }, 750);
+    }, 2600);
+  });
+
+  /* ---------- Floating "Book a conversation" button ---------- */
+  var floatCta = document.querySelector('.float-cta');
+  if (floatCta) {
+    var onContactPage = /contact\.html$/.test(location.pathname);
+    if (onContactPage) {
+      floatCta.remove();
+    } else {
+      var footerEl = document.querySelector('.site-footer');
+      var footerVisible = false;
+      if ('IntersectionObserver' in window && footerEl) {
+        new IntersectionObserver(function (entries) { footerVisible = entries[0].isIntersecting; toggleFloat(); }).observe(footerEl);
+      }
+      var toggleFloat = function () {
+        var show = window.scrollY > window.innerHeight * 0.9 && !footerVisible;
+        floatCta.classList.toggle('show', show);
+        floatCta.tabIndex = show ? 0 : -1;
+      };
+      window.addEventListener('scroll', toggleFloat, { passive: true });
+      toggleFloat();
+    }
+  }
+
   /* ---------- Compound growth calculator ---------- */
   var money = function (n) {
     return new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR', maximumFractionDigits: 0 }).format(n);
