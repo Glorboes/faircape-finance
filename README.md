@@ -30,11 +30,12 @@ Open http://localhost:4173.
 
 ## Design: "Open Water"
 
-A clean, fresh sea-green palette (deep sea green, seafoam, sand and the logo's brass gold), with sailing-led wording throughout: clear water, no hidden currents, honest forecasts, ports of call, the voyage. Built for older clients:
+The logo's own colours: navy `#0f2c4a` / `#0d253f`, gold `#f2cb70` and silver `#a3a7ab`–`#d9dbdd` on clean white, with sailing-led wording throughout: clear water, no hidden currents, honest forecasts, ports of call, the voyage. Built for older clients:
 
 - 19px base text (22px with "Larger text"), Atkinson Hyperlegible body type and Fraunces headings
 - Reading options (larger text, high contrast, read aloud) always visible at the top of every page and remembered on the device
 - Large buttons (56px+), visible navigation on every screen size (no hidden menu), sticky header
+- No visible arrows or chevrons on links or buttons (per the project DESIGN.md); actions use clear labels, underlines and colour
 - Gentle motion only: scroll reveals, drifting waves, words lighting up as you scroll; all switched off for reduced-motion visitors
 - Checklists print in large, clear type
 
