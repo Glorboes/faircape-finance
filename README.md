@@ -18,7 +18,7 @@ Open http://localhost:4173.
 
 ## Structure
 
-- `dist/index.html`: cinematic homepage
+- `dist/index.html`: homepage with a short "set sail" opening intro (plays once per visit, skippable, off for reduced-motion visitors)
 - `dist/about.html`: about the business
 - `dist/learn.html`: learning centre and compound-growth calculator
 - `dist/documents.html`: printable preparation checklists
@@ -28,13 +28,23 @@ Open http://localhost:4173.
 - `.openai/hosting.json`: existing Sites deployment configuration
 - `MEDIA-CREDITS.md`: media sources and design reference
 
+## Design: "Open Water"
+
+A clean, fresh sea-green palette (deep sea green, seafoam, sand and the logo's brass gold), with sailing-led wording throughout: clear water, no hidden currents, honest forecasts, ports of call, the voyage. Built for older clients:
+
+- 19px base text (22px with "Larger text"), Atkinson Hyperlegible body type and Fraunces headings
+- Reading options (larger text, high contrast, read aloud) always visible at the top of every page and remembered on the device
+- Large buttons (56px+), visible navigation on every screen size (no hidden menu), sticky header
+- Gentle motion only: scroll reveals, drifting waves, words lighting up as you scroll; all switched off for reduced-motion visitors
+- Checklists print in large, clear type
+
 ## Accessibility
 
 Visible mobile navigation, readable text, keyboard focus states, a skip link, optional larger text and high contrast, and browser-supported read-aloud. Background film is muted and pausable; mobile and reduced-motion visitors choose whether to play it.
 
 ## Before public launch
 
-Confirm company information, services and regulatory disclosures; provide WhatsApp and email details, office suite and visiting hours; replace draft content and supply approved company documents. Educational material is general information, not personalised advice.
+Confirm company information, services and regulatory disclosures, and the "four promises" wording (clear water, no hidden currents, honest forecasts, your hand on the tiller); provide WhatsApp and email details, office suite and visiting hours; replace draft content and supply approved company documents. Educational material is general information, not personalised advice.
 
 ## Hosting
 

@@ -1,13 +1,284 @@
-const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat('en-ZA',{style:'currency',currency:'ZAR',maximumFractionDigits:0}).format(n);
-function calculate(){const monthly=+$('monthly').value,years=+$('years').value,rate=+$('rate').value/1200;let total=0;const points=[0];for(let i=1;i<=years*12;i++){total=total*(1+rate)+monthly;if(i%12===0)points.push(total)}const principal=monthly*years*12;$('monthly-out').textContent=money(monthly);$('years-out').textContent=years+' years';$('rate-out').textContent=$('rate').value+'%';$('total').textContent=money(total);$('contributions').textContent=money(principal);$('earned').textContent=money(total-principal);const coords=points.map((v,i)=>`${i/years*500},${105-v/total*100}`);$('growth-line').setAttribute('d','M'+coords.join(' L'));$('area').setAttribute('d','M0,105 L'+coords.join(' L')+' L500,105 Z');$('principal-line').setAttribute('d',`M0,105 L500,${105-principal/total*100}`);$('chart').setAttribute('aria-label',`Over ${years} years, contributions total ${money(principal)}, with an illustrative accumulated value of ${money(total)}.`)}
-if($('monthly')){['monthly','years','rate'].forEach(id=>$(id).addEventListener('input',calculate));calculate();}$('year').textContent=new Date().getFullYear();
-document.querySelectorAll('[data-dialog]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.dialog).showModal()));document.querySelectorAll('dialog').forEach(dialog=>{dialog.querySelectorAll('.close,.close-action').forEach(button=>button.addEventListener('click',()=>dialog.close()));dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}})});document.querySelectorAll('.print-button').forEach(button=>button.addEventListener('click',()=>window.print()));
-const textButton=$('text-size'),contrastButton=$('contrast'),readButton=$('read-aloud'),readingStatus=$('reading-status');
-function setPreference(key,on){document.body.classList.toggle(key,on);const button=key==='large-text'?textButton:contrastButton;button.setAttribute('aria-pressed',String(on));button.textContent=key==='large-text'?(on?'Standard text':'Larger text'):(on?'Standard contrast':'High contrast');try{localStorage.setItem('faircape-'+key,String(on))}catch{}}
-['large-text','high-contrast'].forEach(key=>{try{setPreference(key,localStorage.getItem('faircape-'+key)==='true')}catch{}});
-textButton.addEventListener('click',()=>{setPreference('large-text',!document.body.classList.contains('large-text'));readingStatus.textContent=document.body.classList.contains('large-text')?'Larger text enabled':'Standard text enabled'});
-contrastButton.addEventListener('click',()=>{setPreference('high-contrast',!document.body.classList.contains('high-contrast'));readingStatus.textContent=document.body.classList.contains('high-contrast')?'High contrast enabled':'Standard contrast enabled'});
-if('speechSynthesis' in window){readButton.hidden=false;let reading=false;function stopReading(){window.speechSynthesis.cancel();reading=false;readButton.textContent='Read this page aloud';readButton.setAttribute('aria-pressed','false')}readButton.addEventListener('click',()=>{if(reading){stopReading();return}const chunks=document.querySelector('main').innerText.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];let index=0;reading=true;readButton.textContent='Stop reading';readButton.setAttribute('aria-pressed','true');function speakNext(){if(!reading||index>=chunks.length){stopReading();return}const utterance=new SpeechSynthesisUtterance(chunks[index++]);utterance.lang='en-ZA';utterance.rate=.9;utterance.onend=speakNext;utterance.onerror=()=>{stopReading();readingStatus.textContent='Read aloud is unavailable in this browser.'};window.speechSynthesis.speak(utterance)}speakNext()});window.addEventListener('pagehide',stopReading)}
-const coastalFilm=$('coastal-film'),filmToggle=$('film-toggle');
-if(coastalFilm&&filmToggle){filmToggle.hidden=false;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');let manuallyPaused=false;function updateFilm(){filmToggle.textContent=coastalFilm.paused?'Play coastal film':'Pause coastal film';coastalFilm.classList.toggle('is-playing',!coastalFilm.paused)}async function playFilm(){if(!coastalFilm.src)coastalFilm.src=coastalFilm.dataset.src;coastalFilm.muted=true;filmToggle.textContent='Loading film…';try{await coastalFilm.play();updateFilm()}catch{filmToggle.textContent='Play coastal film';$('film-status').textContent='The film could not play. The coastal photograph remains visible.'}}filmToggle.addEventListener('click',()=>{if(coastalFilm.paused){manuallyPaused=false;playFilm()}else{manuallyPaused=true;coastalFilm.pause()}});coastalFilm.addEventListener('pause',updateFilm);coastalFilm.addEventListener('playing',updateFilm);coastalFilm.addEventListener('error',()=>{coastalFilm.classList.remove('is-playing');filmToggle.textContent='Retry coastal film';$('film-status').textContent='Film unavailable. Showing the coastal photograph.'});reduced.addEventListener('change',e=>{if(e.matches)coastalFilm.pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden)coastalFilm.pause()});if(!reduced.matches&&!navigator.connection?.saveData&&window.innerWidth>760)playFilm();new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)coastalFilm.pause()},{threshold:0}).observe(coastalFilm);}
+/* Fair Cape Finance — shared interactions
+   Everything here is progressive: the site reads and works without JavaScript. */
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function store(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, value);
+    } catch (e) { return null; }
+  }
+
+  /* ---------- Reading preferences: larger text & high contrast ---------- */
+  var statusEl = $('reading-status');
+  var labels = {
+    'large-text': ['Larger text', 'Standard text'],
+    'high-contrast': ['High contrast', 'Standard contrast']
+  };
+
+  function syncPreference(key) {
+    var on = root.classList.contains(key);
+    document.querySelectorAll('[data-pref="' + key + '"]').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(on));
+      var state = button.querySelector('.state');
+      if (state) state.textContent = on ? 'On' : 'Off';
+    });
+  }
+
+  function setPreference(key, on) {
+    root.classList.toggle(key, on);
+    store('faircape-' + key, String(on));
+    syncPreference(key);
+  }
+
+  Object.keys(labels).forEach(function (key) {
+    syncPreference(key);
+  });
+
+  document.querySelectorAll('[data-pref]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var key = button.dataset.pref;
+      var on = !root.classList.contains(key);
+      setPreference(key, on);
+      if (statusEl) statusEl.textContent = labels[key][0] + (on ? ' switched on' : ' switched off');
+    });
+  });
+
+  /* ---------- Read aloud (browser speech) ---------- */
+  var readButtons = document.querySelectorAll('[data-read-aloud]');
+  if ('speechSynthesis' in window && readButtons.length) {
+    var reading = false;
+
+    var updateRead = function () {
+      readButtons.forEach(function (button) {
+        button.hidden = false;
+        button.setAttribute('aria-pressed', String(reading));
+        var label = button.querySelector('.label') || button;
+        label.textContent = reading ? 'Stop reading' : 'Read this page aloud';
+        var state = button.querySelector('.state');
+        if (state) state.textContent = reading ? 'On' : 'Off';
+      });
+    };
+
+    var stopReading = function () {
+      window.speechSynthesis.cancel();
+      reading = false;
+      updateRead();
+    };
+
+    var startReading = function () {
+      var main = document.querySelector('main');
+      var chunks = (main.innerText || '').match(/[^.!?\n]+[.!?]*/g) || [];
+      var index = 0;
+      reading = true;
+      updateRead();
+      var speakNext = function () {
+        if (!reading || index >= chunks.length) { stopReading(); return; }
+        var text = chunks[index++].trim();
+        if (!text) { speakNext(); return; }
+        var utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-ZA';
+        utterance.rate = 0.9;
+        utterance.onend = speakNext;
+        utterance.onerror = function () {
+          stopReading();
+          if (statusEl) statusEl.textContent = 'Read aloud is unavailable in this browser.';
+        };
+        window.speechSynthesis.speak(utterance);
+      };
+      speakNext();
+    };
+
+    readButtons.forEach(function (button) {
+      button.addEventListener('click', function () { reading ? stopReading() : startReading(); });
+    });
+    window.addEventListener('pagehide', stopReading);
+    updateRead();
+  }
+
+  /* ---------- Opening intro (home page, once per visit) ---------- */
+  var intro = $('intro');
+  function revealHero() { root.classList.add('hero-ready'); }
+
+  if (intro && !root.classList.contains('no-intro')) {
+    var finished = false;
+    var finishIntro = function (fast) {
+      if (finished) return;
+      finished = true;
+      try { sessionStorage.setItem('fcf-intro', '1'); } catch (e) {}
+      if (fast) intro.classList.add('is-leaving');
+      root.classList.add('intro-done');
+      setTimeout(revealHero, fast ? 350 : 250);
+      setTimeout(function () { intro.remove(); }, 1100);
+      document.removeEventListener('keydown', onKey);
+    };
+    var onKey = function () { finishIntro(true); };
+    intro.addEventListener('click', function () { finishIntro(true); });
+    document.addEventListener('keydown', onKey);
+    intro.addEventListener('animationend', function (event) {
+      if (event.target === intro) finishIntro(false);
+    });
+    setTimeout(function () { finishIntro(false); }, 4800); // safety net
+  } else {
+    if (intro) intro.remove();
+    requestAnimationFrame(revealHero);
+  }
+
+  /* ---------- Header shadow once the page scrolls ---------- */
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 10); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- Scroll reveals ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Statement: words light up as you scroll ---------- */
+  document.querySelectorAll('[data-light-words]').forEach(function (block) {
+    if (reducedMotion.matches) return;
+    var words = [];
+    var wrap = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var span = document.createElement('span');
+            span.className = 'w';
+            span.textContent = part;
+            words.push(span);
+            frag.appendChild(span);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          wrap(child);
+        }
+      });
+    };
+    wrap(block);
+    block.classList.add('lighting');
+    var update = function () {
+      var rect = block.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var progress = (vh * 0.85 - rect.top) / (rect.height + vh * 0.35);
+      progress = Math.max(0, Math.min(1, progress));
+      var count = Math.round(progress * words.length);
+      words.forEach(function (w, i) { w.classList.toggle('lit', i < count); });
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  /* ---------- Gentle parallax on the Cape Town photograph ---------- */
+  var parallax = document.querySelector('[data-parallax]');
+  if (parallax && !reducedMotion.matches) {
+    var moveParallax = function () {
+      var rect = parallax.parentElement.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      var offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.08;
+      parallax.style.transform = 'translateY(' + offset.toFixed(1) + 'px)';
+    };
+    window.addEventListener('scroll', moveParallax, { passive: true });
+    moveParallax();
+  }
+
+  /* ---------- Ocean film (home hero) ---------- */
+  var film = $('coastal-film');
+  var filmToggle = $('film-toggle');
+  if (film && filmToggle) {
+    filmToggle.hidden = false;
+    var filmStatus = $('film-status');
+    var updateFilm = function () {
+      filmToggle.textContent = film.paused ? 'Play ocean film' : 'Pause ocean film';
+      film.classList.toggle('is-playing', !film.paused);
+    };
+    var playFilm = function () {
+      if (!film.src) film.src = film.dataset.src;
+      film.muted = true;
+      filmToggle.textContent = 'Loading film…';
+      var attempt = film.play();
+      if (attempt && attempt.then) {
+        attempt.then(updateFilm).catch(function () {
+          filmToggle.textContent = 'Play ocean film';
+          if (filmStatus) filmStatus.textContent = 'The film could not play. The ocean photograph remains visible.';
+        });
+      }
+    };
+    filmToggle.addEventListener('click', function () {
+      if (film.paused) playFilm(); else film.pause();
+    });
+    film.addEventListener('pause', updateFilm);
+    film.addEventListener('playing', updateFilm);
+    film.addEventListener('error', function () {
+      film.classList.remove('is-playing');
+      filmToggle.textContent = 'Retry ocean film';
+      if (filmStatus) filmStatus.textContent = 'Film unavailable. Showing the ocean photograph.';
+    });
+    reducedMotion.addEventListener && reducedMotion.addEventListener('change', function (e) { if (e.matches) film.pause(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) film.pause(); });
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (!reducedMotion.matches && !saveData && window.innerWidth > 760) playFilm();
+    else updateFilm();
+  }
+
+  /* ---------- Compound growth calculator ---------- */
+  var money = function (n) {
+    return new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR', maximumFractionDigits: 0 }).format(n);
+  };
+  function calculate() {
+    var monthly = +$('monthly').value;
+    var years = +$('years').value;
+    var rate = +$('rate').value / 1200;
+    var total = 0;
+    var points = [0];
+    for (var i = 1; i <= years * 12; i++) {
+      total = total * (1 + rate) + monthly;
+      if (i % 12 === 0) points.push(total);
+    }
+    var principal = monthly * years * 12;
+    $('monthly-out').textContent = money(monthly);
+    $('years-out').textContent = years + (years === 1 ? ' year' : ' years');
+    $('rate-out').textContent = $('rate').value + '%';
+    $('total').textContent = money(total);
+    $('contributions').textContent = money(principal);
+    $('earned').textContent = money(total - principal);
+    var coords = points.map(function (v, idx) { return (idx / years * 500) + ',' + (105 - v / total * 100); });
+    $('growth-line').setAttribute('d', 'M' + coords.join(' L'));
+    $('area').setAttribute('d', 'M0,105 L' + coords.join(' L') + ' L500,105 Z');
+    $('principal-line').setAttribute('d', 'M0,105 L500,' + (105 - principal / total * 100));
+    $('chart').setAttribute('aria-label', 'Over ' + years + ' years, contributions total ' + money(principal) +
+      ', with an illustrative accumulated value of ' + money(total) + '.');
+  }
+  if ($('monthly')) {
+    ['monthly', 'years', 'rate'].forEach(function (id) { $(id).addEventListener('input', calculate); });
+    calculate();
+  }
+
+  /* ---------- Print buttons & footer year ---------- */
+  document.querySelectorAll('.print-button').forEach(function (button) {
+    button.addEventListener('click', function () { window.print(); });
+  });
+  if ($('year')) $('year').textContent = new Date().getFullYear();
+})();
