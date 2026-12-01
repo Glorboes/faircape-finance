@@ -50,4 +50,6 @@ Confirm company information, the four services and how fees work, licensing (FSP
 
 ## Hosting
 
+GitHub Pages publishes the `main` branch root; `index.html` at the root forwards visitors to `dist/index.html`, and `.nojekyll` serves files as-is.
+
 Serve `dist/` as the static site root. The current preview is hosted through Sites. Pushing to GitHub does not automatically deploy changes to Sites. Video, photography, fonts and Google Maps are externally hosted and require connectivity.
