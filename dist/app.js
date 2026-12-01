@@ -310,6 +310,144 @@
     }
   }
 
+  /* ---------- Booking form ----------
+     To switch on online booking, put a form-service URL (for example a Formspree
+     form endpoint) in the form's data-endpoint attribute on contact.html. If the
+     service needs an access key, add it as data-access-key. */
+  var bookingForm = $('booking-form');
+  if (bookingForm) {
+    var endpoint = (bookingForm.dataset.endpoint || '').trim();
+    var notLive = $('booking-not-live');
+    var errorBox = $('booking-errors');
+    var done = $('booking-done');
+    var submitBtn = bookingForm.querySelector('button[type=submit]');
+    var submitted = false;
+    if (endpoint) {
+      bookingForm.action = endpoint;
+      if (notLive) notLive.hidden = true;
+    }
+
+    // Pre-tick a topic when arriving from a service page, e.g. contact.html?topic=tax#book
+    var topicParam = new URLSearchParams(location.search).get('topic');
+    if (topicParam) {
+      var match = bookingForm.querySelector('input[data-topic="' + topicParam.replace(/[^a-z]/g, '') + '"]');
+      if (match) match.checked = true;
+    }
+    var dateInput = $('bk-date');
+    if (dateInput) {
+      var today = new Date();
+      dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+
+    var checks = [
+      { id: 'bk-name', test: function () { return $('bk-name').value.trim().length > 1; } },
+      { id: 'bk-phone', test: function () { return $('bk-phone').value.replace(/\D/g, '').length >= 9; } },
+      { id: 'bk-email', test: function () { var e = $('bk-email'); return !e.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim()); } },
+      { id: 'bk-topics', test: function () { return !!bookingForm.querySelector('input[name=topics]:checked'); } },
+      { id: 'bk-consent', test: function () { return $('bk-consent').checked; } }
+    ];
+
+    var validate = function (showSummary) {
+      var problems = [];
+      checks.forEach(function (c) {
+        var ok = c.test();
+        var el = $(c.id);
+        var err = $(c.id + '-err');
+        el.setAttribute('aria-invalid', String(!ok));
+        if (err) err.hidden = ok;
+        if (!ok) problems.push({ id: c.id, text: err ? err.textContent : 'Please check this question.' });
+      });
+      if (showSummary) {
+        var list = errorBox.querySelector('ul');
+        list.innerHTML = '';
+        problems.forEach(function (p) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + p.id;
+          a.textContent = p.text;
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            var target = $(p.id);
+            var focusable = target.matches('fieldset') ? target.querySelector('input') : target;
+            target.scrollIntoView({ block: 'center' });
+            focusable.focus();
+          });
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+        errorBox.hidden = problems.length === 0;
+      }
+      return problems.length === 0;
+    };
+
+    bookingForm.addEventListener('input', function () { if (submitted) validate(false); });
+    bookingForm.addEventListener('change', function () { if (submitted) validate(false); });
+
+    var showDone = function (title, text, sent) {
+      $('booking-again').textContent = sent ? 'Make another request' : 'Back to the form';
+      $('booking-done-title').textContent = title;
+      $('booking-done-text').textContent = text;
+      bookingForm.hidden = true;
+      if (notLive) notLive.hidden = true;
+      errorBox.hidden = true;
+      done.hidden = false;
+      done.scrollIntoView({ block: 'center' });
+      done.focus();
+    };
+
+    $('booking-again').addEventListener('click', function () {
+      done.hidden = true;
+      bookingForm.hidden = false;
+      if (notLive && !endpoint) notLive.hidden = false;
+      $('bk-name').focus();
+    });
+
+    bookingForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      submitted = true;
+      if (!validate(true)) {
+        errorBox.scrollIntoView({ block: 'center' });
+        errorBox.focus();
+        return;
+      }
+      var firstName = $('bk-name').value.trim().split(/\s+/)[0];
+      var contactBy = (bookingForm.querySelector('input[name=contact_by]:checked') || {}).value || 'phone';
+      if ($('bk-website').value) { // spam trap filled in: quietly do nothing
+        showDone('Thank you.', 'Your request has been received.');
+        return;
+      }
+      if (!endpoint) {
+        showDone('Thank you, ' + firstName + '. Your details are complete, but online booking isn\'t switched on yet.',
+          'Nothing has been sent from this page. Please check back soon, or visit us at Howard Centre in Pinelands. Your answers are still in the form if you go back.');
+        return;
+      }
+      var data = new FormData(bookingForm);
+      data.set('topics', Array.prototype.map.call(bookingForm.querySelectorAll('input[name=topics]:checked'), function (i) { return i.value; }).join(', '));
+      data.delete('website');
+      if (bookingForm.dataset.accessKey) data.set('access_key', bookingForm.dataset.accessKey);
+      data.set('_subject', 'New booking request from ' + $('bk-name').value.trim());
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending your request…';
+      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Request failed');
+          bookingForm.reset();
+          showDone('Thank you, ' + firstName + '. Your request is on its way.',
+            'We\'ll contact you ' + ({ 'Phone call': 'by phone', 'WhatsApp': 'on WhatsApp', 'Email': 'by email' }[contactBy] || 'soon') + ' to agree a time for your first conversation.', true);
+        })
+        .catch(function () {
+          errorBox.querySelector('h3').textContent = 'Sorry, your request couldn\'t be sent';
+          errorBox.querySelector('ul').innerHTML = '<li>Please check your internet connection and try again in a moment. Your answers have been kept.</li>';
+          errorBox.hidden = false;
+          errorBox.focus();
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Request my conversation';
+        });
+    });
+  }
+
   /* ---------- Compound growth calculator ---------- */
   var money = function (n) {
     return new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR', maximumFractionDigits: 0 }).format(n);

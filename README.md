@@ -48,6 +48,15 @@ Visible mobile navigation, readable text, keyboard focus states, a skip link, op
 
 Confirm company information, the four services and how fees work, licensing (FSP number) and regulatory disclosures, and the "four promises" wording (clear water, no hidden currents, honest forecasts, your hand on the tiller); provide WhatsApp and email details, office suite and visiting hours; replace draft content and supply approved company documents. Educational material is general information, not personalised advice.
 
+## Booking form
+
+`dist/contact.html#book` has a full booking form (name, phone, optional email, contact preference, topics, meeting type, best time, optional date and message, POPIA consent). GitHub Pages has no server, so the form needs a form service to deliver requests:
+
+1. Create a form with a service such as Formspree (or Web3Forms) using the business email address.
+2. In `dist/contact.html`, set the form's `data-endpoint` to the service URL, e.g. `data-endpoint="https://formspree.io/f/xxxxxxx"`. If the service needs a key, also add `data-access-key="..."`.
+
+Until then the form validates answers but sends nothing, and says so clearly. Service pages link to `contact.html?topic=investments|tax|wills|retirement#book`, which pre-ticks that topic.
+
 ## Hosting
 
 GitHub Pages publishes the `main` branch root; `index.html` at the root forwards visitors to `dist/index.html`, and `.nojekyll` serves files as-is.
