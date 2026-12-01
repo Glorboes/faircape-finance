@@ -191,57 +191,84 @@
     update();
   });
 
-  /* ---------- Gentle parallax on the Cape Town photograph ---------- */
-  var parallax = document.querySelector('[data-parallax]');
-  if (parallax && !reducedMotion.matches) {
-    var moveParallax = function () {
-      var rect = parallax.parentElement.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      var offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.08;
-      parallax.style.transform = 'translateY(' + offset.toFixed(1) + 'px)';
+  /* ---------- Voyage chart: the yacht sails the course as you scroll ---------- */
+  var course = $('course-progress');
+  var chartBoat = $('chart-boat');
+  if (course && chartBoat && course.getTotalLength) {
+    var chartEl = course.ownerSVGElement;
+    var total = course.getTotalLength();
+    var placeBoat = function (progress) {
+      var len = Math.max(0.001, progress) * total;
+      var pt = course.getPointAtLength(len);
+      var ahead = course.getPointAtLength(Math.min(total, len + 4));
+      var angle = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180 / Math.PI;
+      chartBoat.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') rotate(' + (angle * 0.25).toFixed(1) + ')');
+      course.style.strokeDashoffset = String(1 - progress);
     };
-    window.addEventListener('scroll', moveParallax, { passive: true });
-    moveParallax();
+    if (reducedMotion.matches) {
+      placeBoat(1);
+    } else {
+      var sailChart = function () {
+        var rect = chartEl.getBoundingClientRect();
+        var vh = window.innerHeight;
+        var progress = (vh * 0.9 - rect.top) / (vh * 0.55 + rect.height * 0.5);
+        placeBoat(Math.max(0, Math.min(1, progress)));
+      };
+      window.addEventListener('scroll', sailChart, { passive: true });
+      window.addEventListener('resize', sailChart);
+      sailChart();
+    }
   }
 
-  /* ---------- Ocean film (home hero) ---------- */
-  var film = $('coastal-film');
-  var filmToggle = $('film-toggle');
-  if (film && filmToggle) {
-    filmToggle.hidden = false;
-    var filmStatus = $('film-status');
-    var updateFilm = function () {
-      filmToggle.textContent = film.paused ? 'Play ocean film' : 'Pause ocean film';
+  /* ---------- Sailing films: muted, pausable, play only while on screen ---------- */
+  document.querySelectorAll('[data-film]').forEach(function (film) {
+    var section = film.closest('section');
+    var toggle = section && section.querySelector('[data-film-toggle]');
+    var status = section && section.querySelector('[data-film-status]');
+    if (!toggle) return;
+    toggle.hidden = false;
+    var manuallyPaused = false;
+    var visible = false;
+    var update = function () {
+      toggle.textContent = film.paused ? 'Play sailing film' : 'Pause sailing film';
       film.classList.toggle('is-playing', !film.paused);
     };
-    var playFilm = function () {
+    var play = function () {
       if (!film.src) film.src = film.dataset.src;
       film.muted = true;
-      filmToggle.textContent = 'Loading film…';
       var attempt = film.play();
       if (attempt && attempt.then) {
-        attempt.then(updateFilm).catch(function () {
-          filmToggle.textContent = 'Play ocean film';
-          if (filmStatus) filmStatus.textContent = 'The film could not play. The ocean photograph remains visible.';
+        attempt.then(update).catch(function () {
+          update();
+          if (status) status.textContent = 'The film could not play. The sailing photograph remains visible.';
         });
       }
     };
-    filmToggle.addEventListener('click', function () {
-      if (film.paused) playFilm(); else film.pause();
+    toggle.addEventListener('click', function () {
+      if (film.paused) { manuallyPaused = false; play(); } else { manuallyPaused = true; film.pause(); }
     });
-    film.addEventListener('pause', updateFilm);
-    film.addEventListener('playing', updateFilm);
+    film.addEventListener('pause', update);
+    film.addEventListener('playing', update);
     film.addEventListener('error', function () {
       film.classList.remove('is-playing');
-      filmToggle.textContent = 'Retry ocean film';
-      if (filmStatus) filmStatus.textContent = 'Film unavailable. Showing the ocean photograph.';
+      toggle.textContent = 'Retry sailing film';
+      if (status) status.textContent = 'Film unavailable. Showing the sailing photograph.';
     });
-    reducedMotion.addEventListener && reducedMotion.addEventListener('change', function (e) { if (e.matches) film.pause(); });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) film.pause(); });
     var saveData = navigator.connection && navigator.connection.saveData;
-    if (!reducedMotion.matches && !saveData && window.innerWidth > 760) playFilm();
-    else updateFilm();
-  }
+    var autoplay = !reducedMotion.matches && !saveData && window.innerWidth > 760;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (!visible) film.pause();
+        else if (autoplay && !manuallyPaused) play();
+      }, { threshold: 0.15 }).observe(section);
+    } else if (autoplay) {
+      play();
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) film.pause(); });
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', function (e) { if (e.matches) film.pause(); });
+    update();
+  });
 
   /* ---------- Compound growth calculator ---------- */
   var money = function (n) {

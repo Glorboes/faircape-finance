@@ -23,6 +23,39 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="yacht-main" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4d7da"/></linearGradient>
+    <linearGradient id="yacht-jib" x1="1" y1="0" x2="0" y2="0.3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c2c6ca"/></linearGradient>
+    <linearGradient id="yacht-hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3f66"/><stop offset="1" stop-color="#0a1d33"/></linearGradient>
+    <symbol id="yacht" viewBox="0 0 400 420">
+      <path d="M201 22 L48 332" stroke="#a3a7ab" stroke-width="1.6"/>
+      <path d="M204 22 L352 334" stroke="#a3a7ab" stroke-width="1.6"/>
+      <path d="M195 58 C170 140 128 236 80 320 L193 316 Z" style="fill:var(--jib,url(#yacht-jib))"/>
+      <path d="M195 58 C190 150 192 240 193 316" stroke="#c4c8cc" stroke-width="1.2" fill="none"/>
+      <path d="M207 26 C263 118 313 220 335 320 L207 320 Z" style="fill:var(--main,url(#yacht-main))"/>
+      <g stroke="#c4c8cc" stroke-width="1.6" fill="none">
+        <path d="M207 96 L259 103"/><path d="M207 160 L291 169"/><path d="M207 224 L312 235"/><path d="M207 280 L326 291"/>
+      </g>
+      <path d="M207 298 L330 304 L333 315 L207 311 Z" fill="#f2cb70"/>
+      <rect x="201" y="18" width="6" height="316" rx="2" fill="#c4c8cc"/>
+      <rect x="205" y="319" width="136" height="6" rx="3" fill="#0d253f"/>
+      <path class="pennant" d="M204 4 L236 12 L204 20 Z" fill="#f2cb70"/>
+      <path d="M148 336 L162 320 L262 320 L274 336 Z" fill="#e4e7ea"/>
+      <g fill="#1a3f66"><rect x="176" y="325" width="16" height="6" rx="2"/><rect x="200" y="325" width="16" height="6" rx="2"/><rect x="224" y="325" width="16" height="6" rx="2"/></g>
+      <path d="M38 328 L364 334 C357 355 340 373 310 380 L108 382 C78 372 54 352 38 328 Z" style="fill:var(--hull,url(#yacht-hull))"/>
+      <path d="M38 328 L364 334" stroke="#c4c8cc" stroke-width="2.5"/>
+      <path d="M62 358 L348 358" stroke="#f2cb70" stroke-width="4.5"/>
+      <g stroke="#ffffff" fill="none" stroke-linecap="round" opacity=".85">
+        <path d="M24 386 C40 376 58 377 78 388" stroke-width="3"/>
+        <path d="M8 396 C26 388 44 390 60 398" stroke-width="2"/>
+      </g>
+      <g stroke="#c4c8cc" stroke-width="2.5" stroke-linecap="round" opacity=".45">
+        <path d="M108 398 H300"/><path d="M140 408 H270"/><path d="M176 416 H236"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="deckbar">
@@ -63,7 +96,7 @@
         <h1>A little preparation.<br><em>Greater clarity.</em></h1>
         <p class="lead">A valid will records your wishes for the distribution of your estate. If you die without a valid will, the law of intestate succession applies instead.</p>
       </div>
-      <svg class="hero-sail" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M63 8v80h38z"/><path d="M58 22v66H24z"/><path class="hull" d="M12 94h96l-13 16H26z"/></svg>
+      <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 440" focusable="false"><defs><radialGradient id="hero-sun"><stop offset="0" stop-color="#f2cb70" stop-opacity=".35"/><stop offset="1" stop-color="#f2cb70" stop-opacity="0"/></radialGradient></defs><circle cx="210" cy="230" r="200" fill="url(#hero-sun)"/><circle cx="210" cy="230" r="150" fill="none" stroke="#f2cb70" stroke-width="7"/><circle cx="210" cy="230" r="134" fill="none" stroke="#f2cb70" stroke-width="1.5" opacity=".5"/><g class="hero-boat"><g transform="translate(210 372)"><g transform="translate(-150 -285.1)"><use href="#yacht" width="300" height="315"/></g></g></g><g fill="none" stroke="#c4c8cc" stroke-width="2" opacity=".35"><path d="M-0 404Q22.5 400 45 404Q67.5 408 90 404Q112.5 400 135 404Q157.5 408 180 404Q202.5 400 225 404Q247.5 408 270 404Q292.5 400 315 404Q337.5 408 360 404Q382.5 400 405 404Q427.5 408 450 404Q472.5 400 495 404"/><path d="M-30 420Q0 417 30 420Q60 423 90 420Q120 417 150 420Q180 423 210 420Q240 417 270 420Q300 423 330 420Q360 417 390 420Q420 423 450 420Q480 417 510 420"/></g></svg></div>
       <div class="wave-band to-foam" aria-hidden="true"><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 8 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 18 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 26 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg></div>
     </section>
 
@@ -92,6 +125,7 @@
   </main>
 
   <footer class="site-footer">
+    <div class="footer-boat" aria-hidden="true"><svg viewBox="0 0 400 420" focusable="false"><use href="#yacht" width="400" height="420"/></svg></div>
     <div class="wrap">
       <p class="footer-sign">Fair winds <em>&amp; following seas.</em></p>
       <div class="footer-grid">

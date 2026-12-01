@@ -23,6 +23,39 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="yacht-main" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4d7da"/></linearGradient>
+    <linearGradient id="yacht-jib" x1="1" y1="0" x2="0" y2="0.3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c2c6ca"/></linearGradient>
+    <linearGradient id="yacht-hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3f66"/><stop offset="1" stop-color="#0a1d33"/></linearGradient>
+    <symbol id="yacht" viewBox="0 0 400 420">
+      <path d="M201 22 L48 332" stroke="#a3a7ab" stroke-width="1.6"/>
+      <path d="M204 22 L352 334" stroke="#a3a7ab" stroke-width="1.6"/>
+      <path d="M195 58 C170 140 128 236 80 320 L193 316 Z" style="fill:var(--jib,url(#yacht-jib))"/>
+      <path d="M195 58 C190 150 192 240 193 316" stroke="#c4c8cc" stroke-width="1.2" fill="none"/>
+      <path d="M207 26 C263 118 313 220 335 320 L207 320 Z" style="fill:var(--main,url(#yacht-main))"/>
+      <g stroke="#c4c8cc" stroke-width="1.6" fill="none">
+        <path d="M207 96 L259 103"/><path d="M207 160 L291 169"/><path d="M207 224 L312 235"/><path d="M207 280 L326 291"/>
+      </g>
+      <path d="M207 298 L330 304 L333 315 L207 311 Z" fill="#f2cb70"/>
+      <rect x="201" y="18" width="6" height="316" rx="2" fill="#c4c8cc"/>
+      <rect x="205" y="319" width="136" height="6" rx="3" fill="#0d253f"/>
+      <path class="pennant" d="M204 4 L236 12 L204 20 Z" fill="#f2cb70"/>
+      <path d="M148 336 L162 320 L262 320 L274 336 Z" fill="#e4e7ea"/>
+      <g fill="#1a3f66"><rect x="176" y="325" width="16" height="6" rx="2"/><rect x="200" y="325" width="16" height="6" rx="2"/><rect x="224" y="325" width="16" height="6" rx="2"/></g>
+      <path d="M38 328 L364 334 C357 355 340 373 310 380 L108 382 C78 372 54 352 38 328 Z" style="fill:var(--hull,url(#yacht-hull))"/>
+      <path d="M38 328 L364 334" stroke="#c4c8cc" stroke-width="2.5"/>
+      <path d="M62 358 L348 358" stroke="#f2cb70" stroke-width="4.5"/>
+      <g stroke="#ffffff" fill="none" stroke-linecap="round" opacity=".85">
+        <path d="M24 386 C40 376 58 377 78 388" stroke-width="3"/>
+        <path d="M8 396 C26 388 44 390 60 398" stroke-width="2"/>
+      </g>
+      <g stroke="#c4c8cc" stroke-width="2.5" stroke-linecap="round" opacity=".45">
+        <path d="M108 398 H300"/><path d="M140 408 H270"/><path d="M176 416 H236"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="deckbar">
@@ -57,9 +90,10 @@
 
   <div class="intro" id="intro">
     <div class="intro-art" aria-hidden="true">
+      <div class="intro-sun"></div>
       <div class="intro-horizon"></div>
-      <svg class="intro-boat" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M63 8v80h38z"/><path d="M58 22v66H24z"/><path class="hull" d="M12 94h96l-13 16H26z"/></svg>
-      <div class="intro-waves"><svg viewBox="0 0 2880 40" preserveAspectRatio="none" focusable="false"><path d="M0 20 Q 180 0 360 20 T 720 20 T 1080 20 T 1440 20 T 1800 20 T 2160 20 T 2520 20 T 2880 20"/></svg><svg viewBox="0 0 2880 40" preserveAspectRatio="none" focusable="false"><path d="M0 20 Q 180 0 360 20 T 720 20 T 1080 20 T 1440 20 T 1800 20 T 2160 20 T 2520 20 T 2880 20"/></svg><svg viewBox="0 0 2880 40" preserveAspectRatio="none" focusable="false"><path d="M0 20 Q 180 0 360 20 T 720 20 T 1080 20 T 1440 20 T 1800 20 T 2160 20 T 2520 20 T 2880 20"/></svg></div>
+      <div class="intro-seas"><svg class="intro-sea intro-sea-0" viewBox="0 0 2880 300" preserveAspectRatio="none" style="top:0px;animation-duration:14s" focusable="false"><path d="M0 20Q90 10 180 20Q270 30 360 20Q450 10 540 20Q630 30 720 20Q810 10 900 20Q990 30 1080 20Q1170 10 1260 20Q1350 30 1440 20Q1530 10 1620 20Q1710 30 1800 20Q1890 10 1980 20Q2070 30 2160 20Q2250 10 2340 20Q2430 30 2520 20Q2610 10 2700 20Q2790 30 2880 20Q2970 10 3060 20Q3150 30 3240 20L3240 300L0 300Z" fill="#1a3f66"/></svg><svg class="intro-sea intro-sea-1" viewBox="0 0 2880 300" preserveAspectRatio="none" style="top:26px;animation-duration:18s" focusable="false"><path d="M0 20Q90 8 180 20Q270 32 360 20Q450 8 540 20Q630 32 720 20Q810 8 900 20Q990 32 1080 20Q1170 8 1260 20Q1350 32 1440 20Q1530 8 1620 20Q1710 32 1800 20Q1890 8 1980 20Q2070 32 2160 20Q2250 8 2340 20Q2430 32 2520 20Q2610 8 2700 20Q2790 32 2880 20Q2970 8 3060 20Q3150 32 3240 20L3240 300L0 300Z" fill="#0f2c4a"/></svg><svg class="intro-sea intro-sea-2" viewBox="0 0 2880 300" preserveAspectRatio="none" style="top:60px;animation-duration:24s" focusable="false"><path d="M0 20Q90 4 180 20Q270 36 360 20Q450 4 540 20Q630 36 720 20Q810 4 900 20Q990 36 1080 20Q1170 4 1260 20Q1350 36 1440 20Q1530 4 1620 20Q1710 36 1800 20Q1890 4 1980 20Q2070 36 2160 20Q2250 4 2340 20Q2430 36 2520 20Q2610 4 2700 20Q2790 36 2880 20Q2970 4 3060 20Q3150 36 3240 20L3240 300L0 300Z" fill="#0c2440"/></svg><svg class="intro-sea intro-sea-3" viewBox="0 0 2880 300" preserveAspectRatio="none" style="top:110px;animation-duration:30s" focusable="false"><path d="M0 20Q90 2 180 20Q270 38 360 20Q450 2 540 20Q630 38 720 20Q810 2 900 20Q990 38 1080 20Q1170 2 1260 20Q1350 38 1440 20Q1530 2 1620 20Q1710 38 1800 20Q1890 2 1980 20Q2070 38 2160 20Q2250 2 2340 20Q2430 38 2520 20Q2610 2 2700 20Q2790 38 2880 20Q2970 2 3060 20Q3150 38 3240 20L3240 300L0 300Z" fill="#0a1d33"/></svg><svg class="intro-sea intro-sea-4" viewBox="0 0 2880 300" preserveAspectRatio="none" style="top:170px;animation-duration:36s" focusable="false"><path d="M0 20Q90 0 180 20Q270 40 360 20Q450 0 540 20Q630 40 720 20Q810 0 900 20Q990 40 1080 20Q1170 0 1260 20Q1350 40 1440 20Q1530 0 1620 20Q1710 40 1800 20Q1890 0 1980 20Q2070 40 2160 20Q2250 0 2340 20Q2430 40 2520 20Q2610 0 2700 20Q2790 40 2880 20Q2970 0 3060 20Q3150 40 3240 20L3240 300L0 300Z" fill="#081829"/></svg><div class="intro-glint"><span style="top:12px;width:140px;animation-delay:0.0s"></span><span style="top:28px;width:114px;animation-delay:0.4s"></span><span style="top:44px;width:88px;animation-delay:0.8s"></span><span style="top:60px;width:62px;animation-delay:1.2000000000000002s"></span><span style="top:76px;width:36px;animation-delay:1.6s"></span></div></div>
+      <svg class="intro-boat" viewBox="0 0 400 420" focusable="false"><use href="#yacht" width="400" height="420"/></svg>
     </div>
     <div class="intro-copy" aria-hidden="true">
       <p>No one can promise the wind.</p>
@@ -72,12 +106,12 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-media">
-        <img src="https://images.pexels.com/videos/4631568/pexels-photo-4631568.jpeg?auto=compress&amp;w=1920" alt="" fetchpriority="high">
-        <video id="coastal-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="https://videos.pexels.com/video-files/4631568/4631568-uhd_3840_2160_24fps.mp4"></video>
+        <img src="assets/catamaran-sailing.jpg" alt="" fetchpriority="high" width="1600" height="900">
+        <video data-film muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/catamaran-sailing.jpg" data-src="https://videos.pexels.com/video-files/18883623/18883623-hd_1920_1080_50fps.mp4"></video>
       </div>
       <div class="hero-shade"></div>
-      <button type="button" id="film-toggle" class="film-toggle" hidden>Play ocean film</button>
-      <span id="film-status" class="sr-only" role="status"></span>
+      <button type="button" class="film-toggle" data-film-toggle hidden>Play sailing film</button>
+      <span class="sr-only" role="status" data-film-status></span>
 
       <div class="wrap hero-copy">
         <p class="eyebrow">Honest financial guidance · Pinelands, Cape Town</p>
@@ -104,25 +138,37 @@
     </div>
 
     <section class="statement section" aria-labelledby="statement-title">
-      <div class="wrap">
+      <div class="wrap statement-grid">
+        <div>
         <p class="eyebrow" id="statement-title">Open water</p>
         <p class="statement-text" data-light-words>The ocean is honest. It never pretends to be calmer than it is. We believe financial guidance should be the same: <em>open, clear and easy to read.</em></p>
         <div class="statement-foot">
           <p class="reveal"><strong>No one can control the wind.</strong>We can help you prepare for it, so the rough patches feel less like storms and more like weather.</p>
-          <svg class="compass" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-            <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6"/>
-            <text x="60" y="17" text-anchor="middle" font-size="11" font-family="Georgia, serif" fill="currentColor">N</text>
-            <g class="needle"><path d="M60 22 68 60 60 98 52 60z" fill="#f2cb70"/><path d="M60 60 68 60 60 98 52 60z" fill="currentColor"/></g>
-            <circle cx="60" cy="60" r="4" fill="currentColor"/>
-          </svg>
         </div>
+        </div>
+        <div class="statement-art reveal" aria-hidden="true"><svg viewBox="0 0 420 440" focusable="false"><defs><radialGradient id="st-sun"><stop offset="0" stop-color="#f2cb70" stop-opacity=".45"/><stop offset="1" stop-color="#f2cb70" stop-opacity="0"/></radialGradient><clipPath id="st-clip"><circle cx="210" cy="220" r="196"/></clipPath></defs><circle cx="210" cy="220" r="196" fill="#0f2c4a"/><g clip-path="url(#st-clip)"><circle cx="210" cy="300" r="150" fill="url(#st-sun)"/><circle cx="210" cy="300" r="92" fill="#f2cb70" opacity=".95"/><rect x="0" y="372" width="420" height="80" fill="#0a1d33"/><path d="M0 372 H420" stroke="#f2cb70" stroke-width="2"/><g fill="#f2cb70"><rect x="150" y="384" width="120" height="3" rx="1.5" opacity="0.9"/><rect x="165" y="395" width="90" height="3" rx="1.5" opacity="0.7"/><rect x="180" y="406" width="60" height="3" rx="1.5" opacity="0.5"/><rect x="193" y="417" width="34" height="3" rx="1.5" opacity="0.3"/></g><g class="hero-boat"><g style="--hull:#f7f8f9" transform="translate(196 378)"><g transform="translate(-125 -237.6)"><use href="#yacht" width="250" height="262.5"/></g></g></g></g><circle cx="210" cy="220" r="196" fill="none" stroke="#f2cb70" stroke-width="9"/><circle cx="210" cy="220" r="210" fill="none" stroke="#c4c8cc" stroke-width="1.5"/></svg></div>
       </div>
     </section>
 
-    <div class="wave-band foam-to-deep" aria-hidden="true"><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 8 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 18 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 26 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg></div>
+    <section class="clearwater" aria-labelledby="clearwater-title">
+      <div class="clearwater-media">
+        <img src="assets/catamaran-aerial.jpg" alt="" loading="lazy" width="1600" height="900">
+        <video data-film muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/catamaran-aerial.jpg" data-src="https://videos.pexels.com/video-files/19714235/19714235-hd_1920_1080_30fps.mp4"></video>
+      </div>
+      <button type="button" class="film-toggle" data-film-toggle hidden>Play sailing film</button>
+      <span class="sr-only" role="status" data-film-status></span>
+      <div class="wrap">
+        <div class="clearwater-card reveal">
+          <p class="eyebrow">Clear water</p>
+          <h2 id="clearwater-title">In clear water, you can see <em>all the way to the bottom.</em></h2>
+          <p>That's how your finances should feel. Every cost, every risk and every option in plain view, so nothing is lurking beneath the surface.</p>
+        </div>
+      </div>
+      <div class="wave-band over-deep" aria-hidden="true"><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 8 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 18 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 26 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg></div>
+    </section>
 
     <section class="promises section on-dark" id="promises">
+      <div class="promise-rose" aria-hidden="true"><svg class="rose-deco" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false"><g class="rose-spin"><circle r="252" fill="none" stroke="#c4c8cc" stroke-width="2"/><circle r="236" fill="none" stroke="#c4c8cc" stroke-width="1"/><circle r="150" fill="none" stroke="#c4c8cc" stroke-width="1" stroke-dasharray="3 7"/><circle r="70" fill="none" stroke="#c4c8cc" stroke-width="1"/><path d="M0 -236L0 -252M21.4 -244.1L22 -251M42.5 -241.3L43.8 -248.2M62.1 -231.8L65.2 -243.4M83.8 -230.2L86.2 -236.8M103.5 -222L106.5 -228.4M120 -207.8L126 -218.2M140.5 -200.7L144.5 -206.4M157.5 -187.7L162 -193M169.7 -169.7L178.2 -178.2M187.7 -157.5L193 -162M200.7 -140.5L206.4 -144.5M207.8 -120L218.2 -126M222 -103.5L228.4 -106.5M230.2 -83.8L236.8 -86.2M231.8 -62.1L243.4 -65.2M241.3 -42.5L248.2 -43.8M244.1 -21.4L251 -22M236 0L252 0M244.1 21.4L251 22M241.3 42.5L248.2 43.8M231.8 62.1L243.4 65.2M230.2 83.8L236.8 86.2M222 103.5L228.4 106.5M207.8 120L218.2 126M200.7 140.5L206.4 144.5M187.7 157.5L193 162M169.7 169.7L178.2 178.2M157.5 187.7L162 193M140.5 200.7L144.5 206.4M120 207.8L126 218.2M103.5 222L106.5 228.4M83.8 230.2L86.2 236.8M62.1 231.8L65.2 243.4M42.5 241.3L43.8 248.2M21.4 244.1L22 251M0 236L0 252M-21.4 244.1L-22 251M-42.5 241.3L-43.8 248.2M-62.1 231.8L-65.2 243.4M-83.8 230.2L-86.2 236.8M-103.5 222L-106.5 228.4M-120 207.8L-126 218.2M-140.5 200.7L-144.5 206.4M-157.5 187.7L-162 193M-169.7 169.7L-178.2 178.2M-187.7 157.5L-193 162M-200.7 140.5L-206.4 144.5M-207.8 120L-218.2 126M-222 103.5L-228.4 106.5M-230.2 83.8L-236.8 86.2M-231.8 62.1L-243.4 65.2M-241.3 42.5L-248.2 43.8M-244.1 21.4L-251 22M-236 0L-252 0M-244.1 -21.4L-251 -22M-241.3 -42.5L-248.2 -43.8M-231.8 -62.1L-243.4 -65.2M-230.2 -83.8L-236.8 -86.2M-222 -103.5L-228.4 -106.5M-207.8 -120L-218.2 -126M-200.7 -140.5L-206.4 -144.5M-187.7 -157.5L-193 -162M-169.7 -169.7L-178.2 -178.2M-157.5 -187.7L-162 -193M-140.5 -200.7L-144.5 -206.4M-120 -207.8L-126 -218.2M-103.5 -222L-106.5 -228.4M-83.8 -230.2L-86.2 -236.8M-62.1 -231.8L-65.2 -243.4M-42.5 -241.3L-43.8 -248.2M-21.4 -244.1L-22 -251" stroke="#c4c8cc" stroke-width="1.5"/><path d="M0 0L42.9 -103.5L0 -22Z" fill="#ffffff"/><path d="M0 0L42.9 -103.5L15.6 -15.6Z" fill="#a3a7ab"/><path d="M0 0L103.5 -42.9L15.6 -15.6Z" fill="#ffffff"/><path d="M0 0L103.5 -42.9L22 0Z" fill="#a3a7ab"/><path d="M0 0L103.5 42.9L22 0Z" fill="#ffffff"/><path d="M0 0L103.5 42.9L15.6 15.6Z" fill="#a3a7ab"/><path d="M0 0L42.9 103.5L15.6 15.6Z" fill="#ffffff"/><path d="M0 0L42.9 103.5L0 22Z" fill="#a3a7ab"/><path d="M0 0L-42.9 103.5L0 22Z" fill="#ffffff"/><path d="M0 0L-42.9 103.5L-15.6 15.6Z" fill="#a3a7ab"/><path d="M0 0L-103.5 42.9L-15.6 15.6Z" fill="#ffffff"/><path d="M0 0L-103.5 42.9L-22 0Z" fill="#a3a7ab"/><path d="M0 0L-103.5 -42.9L-22 0Z" fill="#ffffff"/><path d="M0 0L-103.5 -42.9L-15.6 -15.6Z" fill="#a3a7ab"/><path d="M0 0L-42.9 -103.5L-15.6 -15.6Z" fill="#ffffff"/><path d="M0 0L-42.9 -103.5L-0 -22Z" fill="#a3a7ab"/><path d="M0 0L116.7 -116.7L11.5 -27.7Z" fill="#ffffff"/><path d="M0 0L116.7 -116.7L27.7 -11.5Z" fill="#a3a7ab"/><path d="M0 0L116.7 116.7L27.7 11.5Z" fill="#ffffff"/><path d="M0 0L116.7 116.7L11.5 27.7Z" fill="#a3a7ab"/><path d="M0 0L-116.7 116.7L-11.5 27.7Z" fill="#ffffff"/><path d="M0 0L-116.7 116.7L-27.7 11.5Z" fill="#a3a7ab"/><path d="M0 0L-116.7 -116.7L-27.7 -11.5Z" fill="#ffffff"/><path d="M0 0L-116.7 -116.7L-11.5 -27.7Z" fill="#a3a7ab"/><path d="M0 0L0 -228L-15.3 -37Z" fill="#f2cb70"/><path d="M0 0L0 -228L15.3 -37Z" fill="#c99a3c"/><path d="M0 0L228 0L37 -15.3Z" fill="#ffffff"/><path d="M0 0L228 0L37 15.3Z" fill="#a3a7ab"/><path d="M0 0L0 228L15.3 37Z" fill="#ffffff"/><path d="M0 0L0 228L-15.3 37Z" fill="#a3a7ab"/><path d="M0 0L-228 0L-37 15.3Z" fill="#ffffff"/><path d="M0 0L-228 0L-37 -15.3Z" fill="#a3a7ab"/><circle r="13" fill="#f2cb70"/><circle r="5" fill="#0d253f"/><text x="0" y="-265" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#c4c8cc">N</text><text x="276" y="11" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#c4c8cc">E</text><text x="0" y="287" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#c4c8cc">S</text><text x="-276" y="11" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#c4c8cc">W</text></g></svg></div>
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -170,6 +216,49 @@
           </div>
           <p class="reveal reveal-d2">Four simple legs. You can stop, ask questions or change course at any point. It's your voyage.</p>
         </div>
+        <div class="chart-wrap reveal" aria-hidden="true">
+  <svg class="chart" viewBox="0 0 1200 440" focusable="false">
+    <rect width="1200" height="440" fill="#f3f5f7"/>
+    <g stroke="#dde1e6" stroke-width="1" fill="none"><path d="M200 8V432"/><path d="M400 8V432"/><path d="M600 8V432"/><path d="M800 8V432"/><path d="M1000 8V432"/><path d="M8 110H1192"/><path d="M8 220H1192"/><path d="M8 330H1192"/></g>
+    <g fill="none" stroke="#c4c8cc" stroke-width="1.4" stroke-dasharray="6 6"><path d="M8 296 C60 286 96 312 128 330 C170 352 200 388 260 394 C330 400 380 412 420 432"/><path d="M8 270 C70 260 118 292 152 312 C200 338 236 372 290 378 C360 386 420 400 470 432"/><path d="M600 64 C620 26 700 14 756 32 C808 50 822 96 780 118 C730 140 650 134 616 112 C596 100 592 80 600 64"/><path d="M580 60 C600 8 708 -4 768 20 C830 44 848 104 790 132 C732 158 640 152 600 126 C574 108 570 80 580 60"/></g>
+    <g class="soundings"><text x="260" y="80">22</text><text x="300" y="60">14</text><text x="520" y="70">26</text><text x="560" y="230">8</text><text x="640" y="120">11</text><text x="870" y="380">35</text><text x="930" y="230">11</text><text x="980" y="330">22</text><text x="1140" y="260">42</text><text x="300" y="380">8</text><text x="470" y="300">35</text><text x="690" y="390">17</text><text x="860" y="90">8</text><text x="1150" y="60">11</text><text x="220" y="160">26</text><text x="600" y="360">26</text></g>
+    <path d="M8 432 L8 318 C40 310 70 330 104 348 C140 366 170 402 236 410 C300 418 336 426 364 432 Z" fill="#e4e7ea" stroke="#a3a7ab" stroke-width="2"/>
+    <path d="M8 432 L8 340 C44 334 74 352 104 370 C140 390 180 418 236 424 C270 428 300 430 316 432 Z" fill="#d6dade"/>
+    <path d="M620 70 C640 40 700 30 748 46 C790 60 800 90 770 106 C730 124 660 116 632 100 C616 92 612 82 620 70 Z" fill="#e4e7ea" stroke="#a3a7ab" stroke-width="2"/>
+    <g transform="translate(118 404)"><g transform="translate(-16 -64) scale(0.32)">
+  <defs>
+    <linearGradient id="chartlh-beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f2cb70" stop-opacity=".55"/><stop offset="1" stop-color="#f2cb70" stop-opacity="0"/></linearGradient>
+    <linearGradient id="chartlh-beam2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2cb70" stop-opacity=".35"/><stop offset="1" stop-color="#f2cb70" stop-opacity="0"/></linearGradient>
+    <radialGradient id="chartlh-glow"><stop offset="0" stop-color="#f2cb70" stop-opacity=".9"/><stop offset="1" stop-color="#f2cb70" stop-opacity="0"/></radialGradient>
+  </defs>
+  
+  <circle cx="50" cy="35" r="34" fill="url(#chartlh-glow)"/>
+  <path d="M32 200 L40 50 L60 50 L68 200 Z" fill="#f7f8f9"/>
+  <path d="M50 50 L60 50 L68 200 L50 200 Z" fill="#c4c8cc" opacity=".55"/>
+  <path d="M38.9 70L61.1 70L62.5 96L37.5 96Z" fill="#0d253f"/><path d="M36.1 124L63.9 124L65.3 150L34.7 150Z" fill="#0d253f"/><path d="M33.3 176L66.7 176L68 200L32 200Z" fill="#0d253f"/>
+  <rect x="47" y="182" width="7" height="18" rx="3" fill="#f2cb70"/>
+  <rect x="33" y="46" width="34" height="6" rx="1" fill="#0d253f"/>
+  <path d="M35 46 V40 M42 46 V40 M50 46 V40 M58 46 V40 M65 46 V40 M34 40 H66" stroke="#0d253f" stroke-width="1.5"/>
+  <rect x="41" y="24" width="18" height="16" fill="#f2cb70"/>
+  <path d="M41 24 H59 M47 24 V40 M53 24 V40" stroke="#0d253f" stroke-width="1.2"/>
+  <path d="M37 25 L50 11 L63 25 Z" fill="#0d253f"/>
+  <path d="M50 11 V4" stroke="#0d253f" stroke-width="2"/><circle cx="50" cy="3" r="2.5" fill="#f2cb70"/>
+  <path d="M-30 200 C-18 184 4 182 20 190 C34 178 66 178 82 190 C98 180 122 184 134 200 Z" fill="#0a1d33"/>
+  <path d="M-10 200 C0 192 14 190 24 196 C40 188 60 190 70 198 Z" fill="#1a3f66"/>
+</g></g>
+    <g class="cartouche"><rect x="840" y="300" width="230" height="96" fill="#ffffff" stroke="#0d253f" stroke-width="2"/>
+      <rect x="846" y="306" width="218" height="84" fill="none" stroke="#0d253f" stroke-width="1"/>
+      <text x="955" y="336" text-anchor="middle" class="cart-small">FAIR CAPE FINANCE</text>
+      <text x="955" y="368" text-anchor="middle" class="cart-title">The Voyage</text>
+      <text x="955" y="386" text-anchor="middle" class="cart-small">A CHART FOR THE YEARS AHEAD</text></g>
+    <g transform="translate(1124 352) scale(.16)"><g><g class="rose-spin"><circle r="252" fill="none" stroke="#a3a7ab" stroke-width="2"/><circle r="236" fill="none" stroke="#a3a7ab" stroke-width="1"/><circle r="150" fill="none" stroke="#a3a7ab" stroke-width="1" stroke-dasharray="3 7"/><circle r="70" fill="none" stroke="#a3a7ab" stroke-width="1"/><path d="M0 -236L0 -252M21.4 -244.1L22 -251M42.5 -241.3L43.8 -248.2M62.1 -231.8L65.2 -243.4M83.8 -230.2L86.2 -236.8M103.5 -222L106.5 -228.4M120 -207.8L126 -218.2M140.5 -200.7L144.5 -206.4M157.5 -187.7L162 -193M169.7 -169.7L178.2 -178.2M187.7 -157.5L193 -162M200.7 -140.5L206.4 -144.5M207.8 -120L218.2 -126M222 -103.5L228.4 -106.5M230.2 -83.8L236.8 -86.2M231.8 -62.1L243.4 -65.2M241.3 -42.5L248.2 -43.8M244.1 -21.4L251 -22M236 0L252 0M244.1 21.4L251 22M241.3 42.5L248.2 43.8M231.8 62.1L243.4 65.2M230.2 83.8L236.8 86.2M222 103.5L228.4 106.5M207.8 120L218.2 126M200.7 140.5L206.4 144.5M187.7 157.5L193 162M169.7 169.7L178.2 178.2M157.5 187.7L162 193M140.5 200.7L144.5 206.4M120 207.8L126 218.2M103.5 222L106.5 228.4M83.8 230.2L86.2 236.8M62.1 231.8L65.2 243.4M42.5 241.3L43.8 248.2M21.4 244.1L22 251M0 236L0 252M-21.4 244.1L-22 251M-42.5 241.3L-43.8 248.2M-62.1 231.8L-65.2 243.4M-83.8 230.2L-86.2 236.8M-103.5 222L-106.5 228.4M-120 207.8L-126 218.2M-140.5 200.7L-144.5 206.4M-157.5 187.7L-162 193M-169.7 169.7L-178.2 178.2M-187.7 157.5L-193 162M-200.7 140.5L-206.4 144.5M-207.8 120L-218.2 126M-222 103.5L-228.4 106.5M-230.2 83.8L-236.8 86.2M-231.8 62.1L-243.4 65.2M-241.3 42.5L-248.2 43.8M-244.1 21.4L-251 22M-236 0L-252 0M-244.1 -21.4L-251 -22M-241.3 -42.5L-248.2 -43.8M-231.8 -62.1L-243.4 -65.2M-230.2 -83.8L-236.8 -86.2M-222 -103.5L-228.4 -106.5M-207.8 -120L-218.2 -126M-200.7 -140.5L-206.4 -144.5M-187.7 -157.5L-193 -162M-169.7 -169.7L-178.2 -178.2M-157.5 -187.7L-162 -193M-140.5 -200.7L-144.5 -206.4M-120 -207.8L-126 -218.2M-103.5 -222L-106.5 -228.4M-83.8 -230.2L-86.2 -236.8M-62.1 -231.8L-65.2 -243.4M-42.5 -241.3L-43.8 -248.2M-21.4 -244.1L-22 -251" stroke="#a3a7ab" stroke-width="1.5"/><path d="M0 0L42.9 -103.5L0 -22Z" fill="#ffffff"/><path d="M0 0L42.9 -103.5L15.6 -15.6Z" fill="#a3a7ab"/><path d="M0 0L103.5 -42.9L15.6 -15.6Z" fill="#ffffff"/><path d="M0 0L103.5 -42.9L22 0Z" fill="#a3a7ab"/><path d="M0 0L103.5 42.9L22 0Z" fill="#ffffff"/><path d="M0 0L103.5 42.9L15.6 15.6Z" fill="#a3a7ab"/><path d="M0 0L42.9 103.5L15.6 15.6Z" fill="#ffffff"/><path d="M0 0L42.9 103.5L0 22Z" fill="#a3a7ab"/><path d="M0 0L-42.9 103.5L0 22Z" fill="#ffffff"/><path d="M0 0L-42.9 103.5L-15.6 15.6Z" fill="#a3a7ab"/><path d="M0 0L-103.5 42.9L-15.6 15.6Z" fill="#ffffff"/><path d="M0 0L-103.5 42.9L-22 0Z" fill="#a3a7ab"/><path d="M0 0L-103.5 -42.9L-22 0Z" fill="#ffffff"/><path d="M0 0L-103.5 -42.9L-15.6 -15.6Z" fill="#a3a7ab"/><path d="M0 0L-42.9 -103.5L-15.6 -15.6Z" fill="#ffffff"/><path d="M0 0L-42.9 -103.5L-0 -22Z" fill="#a3a7ab"/><path d="M0 0L116.7 -116.7L11.5 -27.7Z" fill="#ffffff"/><path d="M0 0L116.7 -116.7L27.7 -11.5Z" fill="#a3a7ab"/><path d="M0 0L116.7 116.7L27.7 11.5Z" fill="#ffffff"/><path d="M0 0L116.7 116.7L11.5 27.7Z" fill="#a3a7ab"/><path d="M0 0L-116.7 116.7L-11.5 27.7Z" fill="#ffffff"/><path d="M0 0L-116.7 116.7L-27.7 11.5Z" fill="#a3a7ab"/><path d="M0 0L-116.7 -116.7L-27.7 -11.5Z" fill="#ffffff"/><path d="M0 0L-116.7 -116.7L-11.5 -27.7Z" fill="#a3a7ab"/><path d="M0 0L0 -228L-15.3 -37Z" fill="#f2cb70"/><path d="M0 0L0 -228L15.3 -37Z" fill="#c99a3c"/><path d="M0 0L228 0L37 -15.3Z" fill="#ffffff"/><path d="M0 0L228 0L37 15.3Z" fill="#a3a7ab"/><path d="M0 0L0 228L15.3 37Z" fill="#ffffff"/><path d="M0 0L0 228L-15.3 37Z" fill="#a3a7ab"/><path d="M0 0L-228 0L-37 15.3Z" fill="#ffffff"/><path d="M0 0L-228 0L-37 -15.3Z" fill="#a3a7ab"/><circle r="13" fill="#f2cb70"/><circle r="5" fill="#0d253f"/><text x="0" y="-265" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#0d253f">N</text><text x="276" y="11" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#0d253f">E</text><text x="0" y="287" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#0d253f">S</text><text x="-276" y="11" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#0d253f">W</text></g></g></g>
+    <path d="M150 288 C240 270 300 150 420 168 S640 318 760 292 S960 120 1080 150" fill="none" stroke="#a3a7ab" stroke-width="3" stroke-dasharray="10 10"/>
+    <path id="course-progress" d="M150 288 C240 270 300 150 420 168 S640 318 760 292 S960 120 1080 150" fill="none" stroke="#0d253f" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
+    <g class="waypoint"><circle cx="150" cy="288" r="24" fill="#0d253f" stroke="#f2cb70" stroke-width="3"/><text x="150" y="296" text-anchor="middle" class="wp-num">1</text><text x="236" y="330" text-anchor="middle" class="wp-label">Cast off</text></g><g class="waypoint"><circle cx="420" cy="168" r="24" fill="#0d253f" stroke="#f2cb70" stroke-width="3"/><text x="420" y="176" text-anchor="middle" class="wp-num">2</text><text x="420" y="122" text-anchor="middle" class="wp-label">Read the chart</text></g><g class="waypoint"><circle cx="760" cy="292" r="24" fill="#0d253f" stroke="#f2cb70" stroke-width="3"/><text x="760" y="300" text-anchor="middle" class="wp-num">3</text><text x="760" y="352" text-anchor="middle" class="wp-label">Set the sails</text></g><g class="waypoint"><circle cx="1080" cy="150" r="24" fill="#0d253f" stroke="#f2cb70" stroke-width="3"/><text x="1080" y="158" text-anchor="middle" class="wp-num">4</text><text x="1080" y="210" text-anchor="middle" class="wp-label">Hold the course</text></g>
+    <g id="chart-boat" transform="translate(1080 150)"><g transform="scale(-1 1)"><g transform="translate(-40 -76)"><use href="#yacht" width="80" height="84"/></g></g></g>
+    <rect x="0" y="0" width="40" height="8" fill="#0d253f"/><rect x="0" y="432" width="40" height="8" fill="#0d253f"/><rect x="40" y="0" width="40" height="8" fill="#ffffff"/><rect x="40" y="432" width="40" height="8" fill="#ffffff"/><rect x="80" y="0" width="40" height="8" fill="#0d253f"/><rect x="80" y="432" width="40" height="8" fill="#0d253f"/><rect x="120" y="0" width="40" height="8" fill="#ffffff"/><rect x="120" y="432" width="40" height="8" fill="#ffffff"/><rect x="160" y="0" width="40" height="8" fill="#0d253f"/><rect x="160" y="432" width="40" height="8" fill="#0d253f"/><rect x="200" y="0" width="40" height="8" fill="#ffffff"/><rect x="200" y="432" width="40" height="8" fill="#ffffff"/><rect x="240" y="0" width="40" height="8" fill="#0d253f"/><rect x="240" y="432" width="40" height="8" fill="#0d253f"/><rect x="280" y="0" width="40" height="8" fill="#ffffff"/><rect x="280" y="432" width="40" height="8" fill="#ffffff"/><rect x="320" y="0" width="40" height="8" fill="#0d253f"/><rect x="320" y="432" width="40" height="8" fill="#0d253f"/><rect x="360" y="0" width="40" height="8" fill="#ffffff"/><rect x="360" y="432" width="40" height="8" fill="#ffffff"/><rect x="400" y="0" width="40" height="8" fill="#0d253f"/><rect x="400" y="432" width="40" height="8" fill="#0d253f"/><rect x="440" y="0" width="40" height="8" fill="#ffffff"/><rect x="440" y="432" width="40" height="8" fill="#ffffff"/><rect x="480" y="0" width="40" height="8" fill="#0d253f"/><rect x="480" y="432" width="40" height="8" fill="#0d253f"/><rect x="520" y="0" width="40" height="8" fill="#ffffff"/><rect x="520" y="432" width="40" height="8" fill="#ffffff"/><rect x="560" y="0" width="40" height="8" fill="#0d253f"/><rect x="560" y="432" width="40" height="8" fill="#0d253f"/><rect x="600" y="0" width="40" height="8" fill="#ffffff"/><rect x="600" y="432" width="40" height="8" fill="#ffffff"/><rect x="640" y="0" width="40" height="8" fill="#0d253f"/><rect x="640" y="432" width="40" height="8" fill="#0d253f"/><rect x="680" y="0" width="40" height="8" fill="#ffffff"/><rect x="680" y="432" width="40" height="8" fill="#ffffff"/><rect x="720" y="0" width="40" height="8" fill="#0d253f"/><rect x="720" y="432" width="40" height="8" fill="#0d253f"/><rect x="760" y="0" width="40" height="8" fill="#ffffff"/><rect x="760" y="432" width="40" height="8" fill="#ffffff"/><rect x="800" y="0" width="40" height="8" fill="#0d253f"/><rect x="800" y="432" width="40" height="8" fill="#0d253f"/><rect x="840" y="0" width="40" height="8" fill="#ffffff"/><rect x="840" y="432" width="40" height="8" fill="#ffffff"/><rect x="880" y="0" width="40" height="8" fill="#0d253f"/><rect x="880" y="432" width="40" height="8" fill="#0d253f"/><rect x="920" y="0" width="40" height="8" fill="#ffffff"/><rect x="920" y="432" width="40" height="8" fill="#ffffff"/><rect x="960" y="0" width="40" height="8" fill="#0d253f"/><rect x="960" y="432" width="40" height="8" fill="#0d253f"/><rect x="1000" y="0" width="40" height="8" fill="#ffffff"/><rect x="1000" y="432" width="40" height="8" fill="#ffffff"/><rect x="1040" y="0" width="40" height="8" fill="#0d253f"/><rect x="1040" y="432" width="40" height="8" fill="#0d253f"/><rect x="1080" y="0" width="40" height="8" fill="#ffffff"/><rect x="1080" y="432" width="40" height="8" fill="#ffffff"/><rect x="1120" y="0" width="40" height="8" fill="#0d253f"/><rect x="1120" y="432" width="40" height="8" fill="#0d253f"/><rect x="1160" y="0" width="40" height="8" fill="#ffffff"/><rect x="1160" y="432" width="40" height="8" fill="#ffffff"/><rect x="0" y="0" width="8" height="40" fill="#0d253f"/><rect x="1192" y="0" width="8" height="40" fill="#0d253f"/><rect x="0" y="40" width="8" height="40" fill="#ffffff"/><rect x="1192" y="40" width="8" height="40" fill="#ffffff"/><rect x="0" y="80" width="8" height="40" fill="#0d253f"/><rect x="1192" y="80" width="8" height="40" fill="#0d253f"/><rect x="0" y="120" width="8" height="40" fill="#ffffff"/><rect x="1192" y="120" width="8" height="40" fill="#ffffff"/><rect x="0" y="160" width="8" height="40" fill="#0d253f"/><rect x="1192" y="160" width="8" height="40" fill="#0d253f"/><rect x="0" y="200" width="8" height="40" fill="#ffffff"/><rect x="1192" y="200" width="8" height="40" fill="#ffffff"/><rect x="0" y="240" width="8" height="40" fill="#0d253f"/><rect x="1192" y="240" width="8" height="40" fill="#0d253f"/><rect x="0" y="280" width="8" height="40" fill="#ffffff"/><rect x="1192" y="280" width="8" height="40" fill="#ffffff"/><rect x="0" y="320" width="8" height="40" fill="#0d253f"/><rect x="1192" y="320" width="8" height="40" fill="#0d253f"/><rect x="0" y="360" width="8" height="40" fill="#ffffff"/><rect x="1192" y="360" width="8" height="40" fill="#ffffff"/><rect x="0" y="400" width="8" height="40" fill="#0d253f"/><rect x="1192" y="400" width="8" height="40" fill="#0d253f"/>
+  </svg>
+</div>
         <ol class="course" role="list">
           <li class="leg reveal">
             <span class="leg-marker" aria-hidden="true">1</span>
@@ -209,8 +298,28 @@
         </div>
         <div class="port-grid">
           <a class="port reveal" href="wills.html">
-            <span class="port-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="4"/><path d="M24 13v29M16 20h16M8 28c0 8 7 14 16 14s16-6 16-14M8 28l-3 3M8 28l4 1M40 28l3 3M40 28l-4 1"/></svg></span>
-            <span>
+            <span class="port-art-wrap"><svg class="port-art" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="vg-harbour-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1d33"/><stop offset="1" stop-color="#1a3f66"/></linearGradient><linearGradient id="vg-harbour-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2c4a"/><stop offset="1" stop-color="#0a1d33"/></linearGradient></defs><rect width="480" height="220" fill="url(#vg-harbour-sky)"/><g fill="#ffffff" opacity=".5"><circle cx="40" cy="30" r="1.4"/><circle cx="90" cy="60" r="1"/><circle cx="150" cy="24" r="1.2"/><circle cx="210" cy="48" r="0.9"/><circle cx="300" cy="30" r="1.3"/><circle cx="250" cy="80" r="1"/><circle cx="60" cy="96" r="0.9"/><circle cx="180" cy="100" r="1.1"/></g><g transform="translate(369 36) scale(0.62)">
+  <defs>
+    <linearGradient id="vg-harbour-beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f2cb70" stop-opacity=".55"/><stop offset="1" stop-color="#f2cb70" stop-opacity="0"/></linearGradient>
+    <linearGradient id="vg-harbour-beam2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2cb70" stop-opacity=".35"/><stop offset="1" stop-color="#f2cb70" stop-opacity="0"/></linearGradient>
+    <radialGradient id="vg-harbour-glow"><stop offset="0" stop-color="#f2cb70" stop-opacity=".9"/><stop offset="1" stop-color="#f2cb70" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g class="lh-beam" style="transform-origin:50px 35px"><path d="M50 35 L-420 -30 L-420 100 Z" fill="url(#vg-harbour-beam)"/><path d="M50 35 L520 -30 L520 100 Z" fill="url(#vg-harbour-beam2)"/></g>
+  <circle cx="50" cy="35" r="34" fill="url(#vg-harbour-glow)"/>
+  <path d="M32 200 L40 50 L60 50 L68 200 Z" fill="#f7f8f9"/>
+  <path d="M50 50 L60 50 L68 200 L50 200 Z" fill="#c4c8cc" opacity=".55"/>
+  <path d="M38.9 70L61.1 70L62.5 96L37.5 96Z" fill="#0d253f"/><path d="M36.1 124L63.9 124L65.3 150L34.7 150Z" fill="#0d253f"/><path d="M33.3 176L66.7 176L68 200L32 200Z" fill="#0d253f"/>
+  <rect x="47" y="182" width="7" height="18" rx="3" fill="#f2cb70"/>
+  <rect x="33" y="46" width="34" height="6" rx="1" fill="#0d253f"/>
+  <path d="M35 46 V40 M42 46 V40 M50 46 V40 M58 46 V40 M65 46 V40 M34 40 H66" stroke="#0d253f" stroke-width="1.5"/>
+  <rect x="41" y="24" width="18" height="16" fill="#f2cb70"/>
+  <path d="M41 24 H59 M47 24 V40 M53 24 V40" stroke="#0d253f" stroke-width="1.2"/>
+  <path d="M37 25 L50 11 L63 25 Z" fill="#0d253f"/>
+  <path d="M50 11 V4" stroke="#0d253f" stroke-width="2"/><circle cx="50" cy="3" r="2.5" fill="#f2cb70"/>
+  <path d="M-30 200 C-18 184 4 182 20 190 C34 178 66 178 82 190 C98 180 122 184 134 200 Z" fill="#0a1d33"/>
+  <path d="M-10 200 C0 192 14 190 24 196 C40 188 60 190 70 198 Z" fill="#1a3f66"/>
+</g><rect y="150" width="480" height="70" fill="url(#vg-harbour-sea)"/><g fill="none" stroke="#c4c8cc" stroke-width="1.2" opacity=".3"><path d="M0 166Q30 164 60 166Q90 168 120 166Q150 164 180 166Q210 168 240 166Q270 164 300 166Q330 168 360 166Q390 164 420 166Q450 168 480 166Q510 164 540 166Q570 168 600 166"/><path d="M-20 182Q17.5 180 55 182Q92.5 184 130 182Q167.5 180 205 182Q242.5 184 280 182Q317.5 180 355 182Q392.5 184 430 182Q467.5 180 505 182Q542.5 184 580 182"/><path d="M-40 198Q5 196 50 198Q95 200 140 198Q185 196 230 198Q275 200 320 198Q365 196 410 198Q455 200 500 198Q545 196 590 198"/></g><path d="M0 150 H140 V160 H0 Z" fill="#0d253f"/><g fill="#0d253f"><rect x="20" y="146" width="6" height="18"/><rect x="70" y="146" width="6" height="18"/><rect x="120" y="146" width="6" height="18"/></g><g style="--hull:#f7f8f9" transform="translate(210 162)"><g transform="translate(-46 -87.4)"><use href="#yacht" width="92" height="96.6"/></g></g><path d="M232 162 C238 180 230 196 244 206" stroke="#a3a7ab" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/></svg></span>
+            <span class="port-body">
               <p class="kicker">Safe harbour</p>
               <h3>Why your will matters</h3>
               <p>A valid will gives your wishes a voice, and gives your loved ones a clear chart to follow.</p>
@@ -218,8 +327,8 @@
             </span>
           </a>
           <a class="port reveal reveal-d1" href="retirement.html">
-            <span class="port-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M4 32h40M14 32a10 10 0 0 1 20 0M24 12v5M11 18l3 3M37 18l-3 3M6 39c4-2 8-2 12 0s8 2 12 0 8-2 12 0"/></svg></span>
-            <span>
+            <span class="port-art-wrap"><svg class="port-art" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="vg-horizon-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1d33"/><stop offset="1" stop-color="#34597f"/></linearGradient><linearGradient id="vg-horizon-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2c4a"/><stop offset="1" stop-color="#0a1d33"/></linearGradient></defs><rect width="480" height="220" fill="url(#vg-horizon-sky)"/><circle cx="330" cy="150" r="110" fill="#f2cb70" opacity=".12"/><circle cx="330" cy="150" r="58" fill="#f2cb70"/><circle cx="330" cy="150" r="72" fill="none" stroke="#f2cb70" stroke-width="2" opacity=".5"/><rect y="150" width="480" height="70" fill="url(#vg-horizon-sea)"/><path d="M0 150 H480" stroke="#f2cb70" stroke-width="1.5" opacity=".7"/><rect x="270" y="158" width="120" height="2.5" rx="1.2" fill="#f2cb70" opacity="0.8"/><rect x="282" y="168" width="96" height="2.5" rx="1.2" fill="#f2cb70" opacity="0.7"/><rect x="295" y="178" width="70" height="2.5" rx="1.2" fill="#f2cb70" opacity="0.5"/><rect x="305" y="188" width="50" height="2.5" rx="1.2" fill="#f2cb70" opacity="0.4"/><rect x="315" y="198" width="30" height="2.5" rx="1.2" fill="#f2cb70" opacity="0.2"/><g fill="none" stroke="#c4c8cc" stroke-width="1.2" opacity=".3"><path d="M0 166Q30 164 60 166Q90 168 120 166Q150 164 180 166Q210 168 240 166Q270 164 300 166Q330 168 360 166Q390 164 420 166Q450 168 480 166Q510 164 540 166Q570 168 600 166"/><path d="M-20 182Q17.5 180 55 182Q92.5 184 130 182Q167.5 180 205 182Q242.5 184 280 182Q317.5 180 355 182Q392.5 184 430 182Q467.5 180 505 182Q542.5 184 580 182"/><path d="M-40 198Q5 196 50 198Q95 200 140 198Q185 196 230 198Q275 200 320 198Q365 196 410 198Q455 200 500 198Q545 196 590 198"/></g><g class="vg-bob"><g style="--hull:#f7f8f9" transform="translate(130 172)"><g transform="scale(-1 1)"><g transform="translate(-48 -91.2)"><use href="#yacht" width="96" height="100.8"/></g></g></g></g></svg></span>
+            <span class="port-body">
               <p class="kicker">The next horizon</p>
               <h3>Thinking about retirement</h3>
               <p>Start with the life you'd like to live, then work back to the questions worth asking today.</p>
@@ -227,8 +336,8 @@
             </span>
           </a>
           <a class="port reveal" href="learn.html#growth">
-            <span class="port-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M4 17c5-4 10-4 15 0s10 4 15 0 7-3 10-2M4 27c5-4 10-4 15 0s10 4 15 0 7-3 10-2M4 37c5-4 10-4 15 0s10 4 15 0 7-3 10-2"/></svg></span>
-            <span>
+            <span class="port-art-wrap"><svg class="port-art" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="vg-tide-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1d33"/><stop offset="1" stop-color="#1a3f66"/></linearGradient><linearGradient id="vg-tide-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2c4a"/><stop offset="1" stop-color="#0a1d33"/></linearGradient></defs><rect width="480" height="220" fill="url(#vg-tide-sky)"/><g fill="#ffffff" opacity=".45"><circle cx="40" cy="30" r="1.4"/><circle cx="90" cy="60" r="1"/><circle cx="150" cy="24" r="1.2"/><circle cx="210" cy="48" r="0.9"/><circle cx="300" cy="30" r="1.3"/><circle cx="250" cy="80" r="1"/><circle cx="60" cy="96" r="0.9"/><circle cx="180" cy="100" r="1.1"/></g><rect x="44" y="40" width="16" height="180" fill="#a3a7ab"/><rect x="44" y="40" width="5" height="180" fill="#e4e7ea"/><path d="M60 186 H78" stroke="#f2cb70" stroke-width="2"/><text x="84" y="191" class="vg-mark">1</text><path d="M60 156 H78" stroke="#f2cb70" stroke-width="2"/><text x="84" y="161" class="vg-mark">2</text><path d="M60 126 H78" stroke="#f2cb70" stroke-width="2"/><text x="84" y="131" class="vg-mark">3</text><path d="M60 96 H78" stroke="#f2cb70" stroke-width="2"/><text x="84" y="101" class="vg-mark">4</text><path d="M60 66 H78" stroke="#f2cb70" stroke-width="2"/><text x="84" y="71" class="vg-mark">5</text><path class="tide-band tide-0" d="M0 150Q35 145 70 150Q105 155 140 150Q175 145 210 150Q245 155 280 150Q315 145 350 150Q385 155 420 150Q455 145 490 150Q525 155 560 150Q595 145 630 150Q665 155 700 150L700 220L0 220Z" fill="#34597f" opacity="0.35"/><path class="tide-band tide-1" d="M-30 124Q5 119 40 124Q75 129 110 124Q145 119 180 124Q215 129 250 124Q285 119 320 124Q355 129 390 124Q425 119 460 124Q495 129 530 124Q565 119 600 124Q635 129 670 124L670 220L-30 220Z" fill="#34597f" opacity="0.45"/><path class="tide-band tide-2" d="M-60 98Q-25 93 10 98Q45 103 80 98Q115 93 150 98Q185 103 220 98Q255 93 290 98Q325 103 360 98Q395 93 430 98Q465 103 500 98Q535 93 570 98Q605 103 640 98L640 220L-60 220Z" fill="#34597f" opacity="0.6"/><g class="tide-boat"><g style="--hull:#f7f8f9" transform="translate(300 100)"><g transform="scale(-1 1)"><g transform="translate(-50 -95)"><use href="#yacht" width="100" height="105"/></g></g></g></g><path d="M0 220 H480" stroke="#0a1d33" stroke-width="2"/></svg></span>
+            <span class="port-body">
               <p class="kicker">Let the tide do the work</p>
               <h3>See compound growth</h3>
               <p>Move a few sliders to see how a steady habit could grow over the years.</p>
@@ -236,8 +345,8 @@
             </span>
           </a>
           <a class="port reveal reveal-d1" href="documents.html">
-            <span class="port-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 6h24a2 2 0 0 1 2 2v34H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4zM8 38a4 4 0 0 1 4-4h26M16 14h14M16 20h14M16 26h8"/></svg></span>
-            <span>
+            <span class="port-art-wrap"><svg class="port-art" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="vg-logbook-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1d33"/><stop offset="1" stop-color="#1a3f66"/></linearGradient><linearGradient id="vg-logbook-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2c4a"/><stop offset="1" stop-color="#0a1d33"/></linearGradient></defs><rect width="480" height="220" fill="url(#vg-logbook-sky)"/><rect width="480" height="220" fill="url(#vg-logbook-sky)"/><g transform="rotate(-4 240 120)"><path d="M70 50 C130 40 200 44 236 58 L236 204 C200 190 130 186 70 196 Z" fill="#f7f8f9"/><path d="M244 58 C280 44 350 40 410 50 L410 196 C350 186 280 190 244 204 Z" fill="#ffffff"/><path d="M236 58 L244 58 L244 204 L236 204 Z" fill="#a3a7ab"/><g stroke="#c4c8cc" stroke-width="1.4"><path d="M86 78 H222" /><path d="M86 94 H222" /><path d="M86 110 H222" /><path d="M86 126 H222" /><path d="M86 142 H222" /><path d="M86 158 H222" /><path d="M86 174 H222" /></g><path d="M262 160 C300 120 330 150 360 110 S392 84 398 80" fill="none" stroke="#0d253f" stroke-width="2.5" stroke-dasharray="7 6"/><circle cx="262" cy="160" r="5" fill="#f2cb70"/><circle cx="398" cy="80" r="5" fill="#f2cb70"/><text x="96" y="74" class="vg-hand">Goals</text><path d="M200 42 L214 42 L214 96 L207 88 L200 96 Z" fill="#f2cb70"/></g><g transform="translate(372 160) rotate(30)"><rect x="-4" y="-70" width="8" height="120" rx="3" fill="#f2cb70"/><path d="M-4 50 L0 66 L4 50 Z" fill="#0d253f"/><rect x="-4" y="-70" width="8" height="14" fill="#a3a7ab"/></g></svg></span>
+            <span class="port-body">
               <p class="kicker">Your logbook</p>
               <h3>Printable checklists</h3>
               <p>Large-print checklists to fill in by hand before your first conversation.</p>
@@ -248,10 +357,9 @@
       </div>
     </section>
 
-    <section class="interlude">
-      <img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&amp;fit=crop&amp;w=1800&amp;q=80" alt="Table Mountain overlooking Cape Town and the Atlantic coast" loading="lazy" data-parallax>
-      <div class="wrap">
-        <p class="eyebrow reveal" style="color:var(--seafoam)">Home port</p>
+    <section class="homeport on-dark">
+      <div class="wrap homeport-copy">
+        <p class="eyebrow reveal">Home port</p>
         <h2 class="reveal reveal-d1">Between two oceans,<br><em>beneath the mountain.</em></h2>
         <p class="reveal reveal-d2">We're based in Pinelands, Cape Town, close by for a face-to-face conversation.</p>
         <div class="button-row reveal reveal-d3">
@@ -259,7 +367,34 @@
         </div>
         <p class="coords reveal reveal-d3">33.93° S · 18.51° E</p>
       </div>
+      <div class="panorama" aria-hidden="true">
+  <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs>
+      <radialGradient id="pano-sun-glow"><stop offset="0" stop-color="#f2cb70" stop-opacity=".55"/><stop offset=".5" stop-color="#f2cb70" stop-opacity=".12"/><stop offset="1" stop-color="#f2cb70" stop-opacity="0"/></radialGradient>
+      <linearGradient id="pano-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3f66"/><stop offset="1" stop-color="#0a1d33"/></linearGradient>
+      <linearGradient id="pano-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34597f"/><stop offset="1" stop-color="#1a3f66"/></linearGradient>
+      <filter id="pano-soft" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+    <circle cx="1180" cy="300" r="240" fill="url(#pano-sun-glow)"/>
+    <circle cx="1180" cy="300" r="78" fill="#f2cb70"/>
+    <circle cx="1180" cy="300" r="96" fill="none" stroke="#f2cb70" stroke-width="3" opacity=".5"/>
+    <g fill="#e4e7ea" opacity=".18"><rect x="560" y="70" width="260" height="6" rx="3"/><rect x="620" y="86" width="180" height="4" rx="2"/><rect x="960" y="150" width="300" height="5" rx="2.5"/><rect x="1030" y="166" width="190" height="4" rx="2"/></g>
+    <path d="M0 430 L0 336 C70 320 150 280 214 226 L262 172 L292 214 C324 184 352 160 382 152 L600 148 L822 154 C842 204 862 262 902 300 C958 292 998 252 1028 216 C1044 198 1060 198 1076 220 C1100 262 1122 300 1162 318 C1232 330 1322 360 1440 378 L1440 430 Z" fill="url(#pano-back)"/>
+    <path d="M0 430 L0 336 C70 320 150 280 214 226 L262 172 L292 214 C324 184 352 160 382 152 L600 148 L822 154 C842 204 862 262 902 300 C958 292 998 252 1028 216 C1044 198 1060 198 1076 220 C1100 262 1122 300 1162 318 C1232 330 1322 360 1440 378 L1440 430 Z" fill="none" stroke="#5f84ab" stroke-width="2.5" opacity=".7"/>
+    <g transform="matrix(1 0 0 .62 0 52)"><path class="tablecloth" d="M370 158 C378 132 430 124 470 132 C520 116 600 122 650 128 C722 120 792 134 830 152 C840 174 830 198 815 208 C803 190 788 186 774 198 C762 180 742 176 730 192 C714 176 692 178 682 194 C664 172 640 176 628 190 C606 170 580 174 570 188 C550 168 520 170 508 186 C490 166 460 170 450 184 C430 166 402 168 392 182 C380 178 368 170 370 158 Z" fill="#e4e7ea" opacity=".78" filter="url(#pano-soft)"/></g>
+    <path d="M0 430 L0 384 C140 360 260 330 380 334 C470 338 520 360 620 352 C760 340 860 318 940 336 C1040 356 1160 360 1260 372 C1340 380 1400 388 1440 392 L1440 430 Z" fill="#0f2c4a"/>
+    <g fill="#f2cb70" opacity=".7"><circle cx="400.8" cy="409.4" r="1.4"/><circle cx="832.6" cy="412" r="1.1"/><circle cx="135.5" cy="418.8" r="1.3"/><circle cx="396.5" cy="423.9" r="1.6"/><circle cx="1107" cy="407.2" r="1.8"/><circle cx="297.7" cy="412.3" r="2"/><circle cx="737.4" cy="415.7" r="1.8"/><circle cx="195.6" cy="416.3" r="1.7"/><circle cx="475.5" cy="393" r="2"/><circle cx="677.8" cy="415" r="2.1"/><circle cx="962.7" cy="421.5" r="1.5"/><circle cx="1065.1" cy="406.2" r="2.1"/><circle cx="1157.1" cy="395.1" r="1.2"/><circle cx="376" cy="422.9" r="1.5"/><circle cx="859.4" cy="401.6" r="1.6"/><circle cx="575.3" cy="403.2" r="1.7"/><circle cx="809.4" cy="420.9" r="1.8"/><circle cx="1216.2" cy="419.4" r="2.2"/><circle cx="912.1" cy="397.2" r="2"/><circle cx="1258.3" cy="421" r="1.7"/><circle cx="962.3" cy="398.8" r="2"/><circle cx="796.8" cy="401.1" r="1.1"/><circle cx="1127.7" cy="423.7" r="1.1"/><circle cx="1064.7" cy="405.1" r="1.2"/><circle cx="466.8" cy="416.6" r="2"/><circle cx="172.1" cy="411.7" r="1.1"/><circle cx="967.8" cy="402.6" r="2.1"/><circle cx="1277.2" cy="408.2" r="2.2"/><circle cx="485.4" cy="394.5" r="1.7"/><circle cx="157" cy="398.3" r="1.5"/><circle cx="840.4" cy="397" r="1.1"/><circle cx="1144" cy="402" r="2.2"/><circle cx="1178.1" cy="404.1" r="1.6"/><circle cx="733.7" cy="412.6" r="1.7"/><circle cx="779.9" cy="411.8" r="2.1"/><circle cx="718.3" cy="405.8" r="1.9"/><circle cx="400.4" cy="401.6" r="2.2"/><circle cx="734.9" cy="409.5" r="1"/><circle cx="609.9" cy="410.6" r="1"/><circle cx="846.6" cy="412.2" r="1.1"/><circle cx="860.3" cy="406.9" r="1.8"/><circle cx="536" cy="414.6" r="1.9"/><circle cx="146.2" cy="393.9" r="1.8"/><circle cx="1256.7" cy="400" r="1.5"/><circle cx="819.4" cy="402.2" r="1.4"/><circle cx="489" cy="403.8" r="1.7"/><circle cx="474.5" cy="404.1" r="1.9"/><circle cx="151.8" cy="410.2" r="1.9"/><circle cx="485.8" cy="399.1" r="2"/><circle cx="401.7" cy="398" r="1.5"/><circle cx="943.7" cy="395.3" r="1.4"/><circle cx="513.8" cy="418.7" r="1.5"/><circle cx="1129.5" cy="397.4" r="1.4"/><circle cx="887.3" cy="420.3" r="1.5"/><circle cx="385.5" cy="395.9" r="1.6"/><circle cx="345.1" cy="417.8" r="2"/><circle cx="336.6" cy="400.9" r="2"/><circle cx="877.5" cy="417.8" r="1.4"/><circle cx="273" cy="401.3" r="2"/><circle cx="440" cy="403.1" r="1.5"/><circle cx="615.3" cy="405.1" r="2.1"/><circle cx="304.1" cy="392.1" r="2.1"/><circle cx="1158.4" cy="423.6" r="1.5"/><circle cx="1241.2" cy="421.7" r="1.3"/><circle cx="999.7" cy="418.8" r="1.8"/><circle cx="732.4" cy="401.2" r="1.4"/><circle cx="388.4" cy="394.2" r="1.7"/><circle cx="458.7" cy="417.9" r="1.1"/><circle cx="1186.3" cy="414.2" r="2.1"/><circle cx="1177.9" cy="420.8" r="1.7"/></g>
+    <rect x="0" y="430" width="1440" height="130" fill="url(#pano-sea)"/>
+    <path d="M0 430 H1440" stroke="#c4c8cc" stroke-width="1.5" opacity=".5"/>
+    <g fill="#f2cb70"><rect class="shimmer" x="1095" y="446" width="170" height="3" rx="1.5" style="animation-delay:0s"/><rect class="shimmer" x="1110" y="459" width="140" height="3" rx="1.5" style="animation-delay:0.3s"/><rect class="shimmer" x="1125" y="472" width="110" height="3" rx="1.5" style="animation-delay:0.7s"/><rect class="shimmer" x="1135" y="485" width="90" height="3" rx="1.5" style="animation-delay:1s"/><rect class="shimmer" x="1147" y="498" width="66" height="3" rx="1.5" style="animation-delay:1.4s"/><rect class="shimmer" x="1158" y="511" width="44" height="3" rx="1.5" style="animation-delay:1.8s"/></g>
+    <g fill="none" stroke="#c4c8cc" stroke-width="1.2" opacity=".25"><path d="M0 452Q45 450 90 452Q135 454 180 452Q225 450 270 452Q315 454 360 452Q405 450 450 452Q495 454 540 452Q585 450 630 452Q675 454 720 452Q765 450 810 452Q855 454 900 452Q945 450 990 452Q1035 454 1080 452Q1125 450 1170 452Q1215 454 1260 452Q1305 450 1350 452Q1395 454 1440 452Q1485 450 1530 452Q1575 454 1620 452"/><path d="M-30 470Q25 467.4 80 470Q135 472.6 190 470Q245 467.4 300 470Q355 472.6 410 470Q465 467.4 520 470Q575 472.6 630 470Q685 467.4 740 470Q795 472.6 850 470Q905 467.4 960 470Q1015 472.6 1070 470Q1125 467.4 1180 470Q1235 472.6 1290 470Q1345 467.4 1400 470Q1455 472.6 1510 470Q1565 467.4 1620 470"/><path d="M-60 488Q5 484.8 70 488Q135 491.2 200 488Q265 484.8 330 488Q395 491.2 460 488Q525 484.8 590 488Q655 491.2 720 488Q785 484.8 850 488Q915 491.2 980 488Q1045 484.8 1110 488Q1175 491.2 1240 488Q1305 484.8 1370 488Q1435 491.2 1500 488Q1565 484.8 1630 488"/><path d="M-90 506Q-15 502.2 60 506Q135 509.8 210 506Q285 502.2 360 506Q435 509.8 510 506Q585 502.2 660 506Q735 509.8 810 506Q885 502.2 960 506Q1035 509.8 1110 506Q1185 502.2 1260 506Q1335 509.8 1410 506Q1485 502.2 1560 506"/><path d="M-120 524Q-35 519.6 50 524Q135 528.4 220 524Q305 519.6 390 524Q475 528.4 560 524Q645 519.6 730 524Q815 528.4 900 524Q985 519.6 1070 524Q1155 528.4 1240 524Q1325 519.6 1410 524Q1495 528.4 1580 524"/></g>
+    <g style="--hull:#f7f8f9" transform="translate(330 470)"><g transform="translate(-35 -66.5)"><use href="#yacht" width="70" height="73.5"/></g></g>
+    <g class="pano-drift"><g style="--hull:#f7f8f9" transform="translate(760 512)"><g transform="scale(-1 1)"><g transform="translate(-60 -114)"><use href="#yacht" width="120" height="126"/></g></g></g></g>
+    <g style="--hull:#f7f8f9" transform="translate(1020 458)"><g transform="translate(-23 -43.7)"><use href="#yacht" width="46" height="48.3"/></g></g>
+  </svg>
+</div>
     </section>
+    <div class="wave-band to-foam" aria-hidden="true"><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 8 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 18 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 26 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg></div>
 
     <section class="comfort section" aria-labelledby="comfort-title">
       <div class="wrap">
@@ -337,6 +472,7 @@
   </main>
 
   <footer class="site-footer">
+    <div class="footer-boat" aria-hidden="true"><svg viewBox="0 0 400 420" focusable="false"><use href="#yacht" width="400" height="420"/></svg></div>
     <div class="wrap">
       <p class="footer-sign">Fair winds <em>&amp; following seas.</em></p>
       <div class="footer-grid">
