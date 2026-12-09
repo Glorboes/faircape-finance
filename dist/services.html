@@ -13,7 +13,6 @@
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
-      try { ['large-text', 'high-contrast'].forEach(function (k) { if (localStorage.getItem('faircape-' + k) === 'true') d.classList.add(k); }); } catch (e) {}
       try {
         if (!d.hasAttribute('data-intro') || sessionStorage.getItem('fcf-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-intro');
       } catch (e) { d.classList.add('no-intro'); }
@@ -58,19 +57,6 @@
 </svg>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="deckbar">
-    <div class="wrap deckbar-inner">
-      <p><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><path d="m24 10 5 14-5 14-5-14z"/><path d="M24 3v4M24 41v4M3 24h4M41 24h4"/></svg> Fair Cape Finance · Pinelands, Cape Town</p>
-      <div class="reading-tools" role="group" aria-label="Reading options">
-        <span class="rt-label">Reading options:</span>
-        <button type="button" data-pref="large-text" aria-pressed="false">Larger text</button>
-        <button type="button" data-pref="high-contrast" aria-pressed="false">High contrast</button>
-        <button type="button" data-read-aloud aria-pressed="false" hidden>Read this page aloud</button>
-      </div>
-      <span id="reading-status" class="sr-only" role="status"></span>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="Fair Cape Finance home">
@@ -81,6 +67,7 @@
         <a href="index.html">Home</a>
         <a href="services.html" aria-current="page">Services</a>
         <a href="about.html">About</a>
+        <a href="articles.html">Articles</a>
         <a href="learn.html">Learn</a>
         <a href="documents.html">Documents</a>
         <a href="contact.html">Contact</a>
@@ -120,6 +107,7 @@
           <li>What do my investments cost me each year, in rands?</li>
           <li>Is my money actually working towards my goals?</li>
           </ul>
+          <p class="svc-note">Read our short guide, <a class="text-link" href="investing.html">understanding your investments</a>, or our latest view in <a class="text-link" href="articles.html">the Logbook</a>.</p>
           <div class="button-row">
             <a class="button button-gold" href="contact.html?topic=investments#book">Talk to us about investing</a>
           </div>
@@ -143,7 +131,7 @@
           <li>What tax applies when I retire or start drawing an income?</li>
           <li>How could tax affect what I leave behind?</li>
           </ul>
-          <p class="svc-note">Tax rules change every year. Advice is always checked against the current rules from <a class="text-link" href="https://www.sars.gov.za/" target="_blank" rel="noopener">SARS (opens in a new tab)</a>.</p>
+          <p class="svc-note">Tax rules change every year. Advice is always checked against the current rules from <a class="text-link" href="https://www.sars.gov.za/" target="_blank" rel="noopener">SARS (opens in a new tab)</a>. Start with our guide, <a class="text-link" href="tax.html">tax and your savings</a>.</p>
           <div class="button-row">
             <a class="button button-gold" href="contact.html?topic=tax#book">Talk to us about tax</a>
           </div>
@@ -262,6 +250,7 @@
             <a href="index.html">Home</a>
             <a href="services.html">Services</a>
             <a href="about.html">About</a>
+            <a href="articles.html">Articles</a>
             <a href="learn.html">Learn</a>
             <a href="documents.html">Documents</a>
             <a href="contact.html">Contact</a>

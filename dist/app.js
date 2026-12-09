@@ -7,49 +7,8 @@
   var root = document.documentElement;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function store(key, value) {
-    try {
-      if (value === undefined) return localStorage.getItem(key);
-      localStorage.setItem(key, value);
-    } catch (e) { return null; }
-  }
-
-  /* ---------- Reading preferences: larger text & high contrast ---------- */
+  /* ---------- Listen to this article (browser speech) ---------- */
   var statusEl = $('reading-status');
-  var labels = {
-    'large-text': ['Larger text', 'Standard text'],
-    'high-contrast': ['High contrast', 'Standard contrast']
-  };
-
-  function syncPreference(key) {
-    var on = root.classList.contains(key);
-    document.querySelectorAll('[data-pref="' + key + '"]').forEach(function (button) {
-      button.setAttribute('aria-pressed', String(on));
-      var state = button.querySelector('.state');
-      if (state) state.textContent = on ? 'On' : 'Off';
-    });
-  }
-
-  function setPreference(key, on) {
-    root.classList.toggle(key, on);
-    store('faircape-' + key, String(on));
-    syncPreference(key);
-  }
-
-  Object.keys(labels).forEach(function (key) {
-    syncPreference(key);
-  });
-
-  document.querySelectorAll('[data-pref]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      var key = button.dataset.pref;
-      var on = !root.classList.contains(key);
-      setPreference(key, on);
-      if (statusEl) statusEl.textContent = labels[key][0] + (on ? ' switched on' : ' switched off');
-    });
-  });
-
-  /* ---------- Read aloud (browser speech) ---------- */
   var readButtons = document.querySelectorAll('[data-read-aloud]');
   if ('speechSynthesis' in window && readButtons.length) {
     var reading = false;
@@ -59,9 +18,7 @@
         button.hidden = false;
         button.setAttribute('aria-pressed', String(reading));
         var label = button.querySelector('.label') || button;
-        label.textContent = reading ? 'Stop reading' : 'Read this page aloud';
-        var state = button.querySelector('.state');
-        if (state) state.textContent = reading ? 'On' : 'Off';
+        label.textContent = reading ? 'Stop listening' : (button.dataset.label || 'Listen to this page');
       });
     };
 
@@ -71,23 +28,26 @@
       updateRead();
     };
 
-    var startReading = function () {
-      var main = document.querySelector('main');
-      var chunks = (main.innerText || '').match(/[^.!?\n]+[.!?]*/g) || [];
+    var startReading = function (button) {
+      var target = document.querySelector(button.dataset.readTarget || 'main') || document.querySelector('main');
+      var heading = document.querySelector('h1');
+      var text = (heading ? heading.innerText + '. ' : '') + (target.innerText || '');
+      var chunks = text.match(/[^.!?\n]+[.!?]*/g) || [];
       var index = 0;
       reading = true;
       updateRead();
+      if (statusEl) statusEl.textContent = 'Reading aloud. Press the button again to stop.';
       var speakNext = function () {
         if (!reading || index >= chunks.length) { stopReading(); return; }
-        var text = chunks[index++].trim();
-        if (!text) { speakNext(); return; }
-        var utterance = new SpeechSynthesisUtterance(text);
+        var part = chunks[index++].trim();
+        if (!part) { speakNext(); return; }
+        var utterance = new SpeechSynthesisUtterance(part);
         utterance.lang = 'en-ZA';
         utterance.rate = 0.9;
         utterance.onend = speakNext;
         utterance.onerror = function () {
           stopReading();
-          if (statusEl) statusEl.textContent = 'Read aloud is unavailable in this browser.';
+          if (statusEl) statusEl.textContent = 'Listening is unavailable in this browser.';
         };
         window.speechSynthesis.speak(utterance);
       };
@@ -95,10 +55,67 @@
     };
 
     readButtons.forEach(function (button) {
-      button.addEventListener('click', function () { reading ? stopReading() : startReading(); });
+      button.addEventListener('click', function () { reading ? stopReading() : startReading(button); });
     });
     window.addEventListener('pagehide', stopReading);
     updateRead();
+  }
+
+  /* ---------- Article reading progress & contents highlight ---------- */
+  var progress = document.querySelector('.read-progress span');
+  var articleBody = $('article-body');
+  if (progress && articleBody) {
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+    var sections = tocLinks.map(function (link) { return document.getElementById(link.getAttribute('href').slice(1)); });
+    var ticking = false;
+    var onRead = function () {
+      ticking = false;
+      var rect = articleBody.getBoundingClientRect();
+      var total = rect.height - window.innerHeight * 0.6;
+      var done = Math.min(1, Math.max(0, (window.innerHeight * 0.4 - rect.top) / Math.max(total, 1)));
+      progress.style.setProperty('--progress', done.toFixed(3));
+      var current = -1;
+      sections.forEach(function (section, i) {
+        if (section && section.getBoundingClientRect().top < window.innerHeight * 0.35) current = i;
+      });
+      tocLinks.forEach(function (link, i) {
+        link.classList.toggle('is-current', i === current);
+        if (i === current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(onRead); }
+    }, { passive: true });
+    onRead();
+  }
+
+  /* ---------- Articles: filter by topic ---------- */
+  var chips = document.querySelectorAll('.chip[data-filter]');
+  if (chips.length) {
+    var cards = document.querySelectorAll('#post-grid .post-card');
+    var featured = document.querySelector('[data-featured]');
+    var filterStatus = $('filter-status');
+    var empty = $('filter-empty');
+    var applyFilter = function (cat) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = cat === 'all' ? !card.classList.contains('is-featured') : card.dataset.cat === cat;
+        card.hidden = !match;
+        if (match) { shown++; card.classList.add('in'); }
+      });
+      if (featured) featured.hidden = cat !== 'all';
+      if (empty) empty.hidden = shown > 0 || cat === 'all';
+      chips.forEach(function (chip) { chip.setAttribute('aria-pressed', String(chip.dataset.filter === cat)); });
+      return shown + (cat === 'all' && featured ? 1 : 0);
+    };
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var count = applyFilter(chip.dataset.filter);
+        if (filterStatus) filterStatus.textContent = 'Showing ' + count + (count === 1 ? ' article' : ' articles') +
+          (chip.dataset.filter === 'all' ? '' : ' about ' + chip.textContent.replace('✓', '').trim());
+      });
+    });
+    applyFilter('all');
   }
 
   /* ---------- Opening intro (home page, once per visit) ---------- */

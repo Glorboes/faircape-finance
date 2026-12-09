@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Documents | Fair Cape Finance</title>
-  <meta name="description" content="Your logbook: printable, large-print preparation checklists for your financial conversations.">
+  <meta name="description" content="Your logbook: printable, large-print checklists to prepare for conversations about investments, tax, retirement and your will.">
   <meta name="theme-color" content="#0f2c4a">
   <link rel="icon" href="assets/fair-cape-finance-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,6 @@
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
-      try { ['large-text', 'high-contrast'].forEach(function (k) { if (localStorage.getItem('faircape-' + k) === 'true') d.classList.add(k); }); } catch (e) {}
       try {
         if (!d.hasAttribute('data-intro') || sessionStorage.getItem('fcf-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-intro');
       } catch (e) { d.classList.add('no-intro'); }
@@ -58,19 +57,6 @@
 </svg>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="deckbar">
-    <div class="wrap deckbar-inner">
-      <p><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><path d="m24 10 5 14-5 14-5-14z"/><path d="M24 3v4M24 41v4M3 24h4M41 24h4"/></svg> Fair Cape Finance · Pinelands, Cape Town</p>
-      <div class="reading-tools" role="group" aria-label="Reading options">
-        <span class="rt-label">Reading options:</span>
-        <button type="button" data-pref="large-text" aria-pressed="false">Larger text</button>
-        <button type="button" data-pref="high-contrast" aria-pressed="false">High contrast</button>
-        <button type="button" data-read-aloud aria-pressed="false" hidden>Read this page aloud</button>
-      </div>
-      <span id="reading-status" class="sr-only" role="status"></span>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="Fair Cape Finance home">
@@ -81,6 +67,7 @@
         <a href="index.html">Home</a>
         <a href="services.html">Services</a>
         <a href="about.html">About</a>
+        <a href="articles.html">Articles</a>
         <a href="learn.html">Learn</a>
         <a href="documents.html" aria-current="page">Documents</a>
         <a href="contact.html">Contact</a>
@@ -92,43 +79,115 @@
   <main id="main">
     <section class="page-hero on-dark">
       <div class="wrap">
-        <p class="eyebrow">Your logbook</p>
+        <p class="eyebrow">Documents &amp; checklists</p>
         <h1>A little preparation.<br><em>A smoother passage.</em></h1>
-        <p class="lead">Keep useful information together. Open a checklist to read it, or print a copy to complete by hand in your own time.</p>
+        <p class="lead">Seven large-print checklists to read online or print and fill in by hand, in your own time. Nothing you write is collected by this website.</p>
+        <div class="topic-links">
+          <a class="button button-gold" href="#before">Before we meet</a>
+          <a class="button button-ghost" href="#planning">Planning ahead</a>
+          <a class="button button-ghost" href="#order">Leaving things in good order</a>
+        </div>
       </div>
       <div class="hero-art hero-art-rose" aria-hidden="true"><svg class="rose-big" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false"><g class="rose-spin"><circle r="252" fill="none" stroke="#c4c8cc" stroke-width="2"/><circle r="236" fill="none" stroke="#c4c8cc" stroke-width="1"/><circle r="150" fill="none" stroke="#c4c8cc" stroke-width="1" stroke-dasharray="3 7"/><circle r="70" fill="none" stroke="#c4c8cc" stroke-width="1"/><path d="M0 -236L0 -252M21.4 -244.1L22 -251M42.5 -241.3L43.8 -248.2M62.1 -231.8L65.2 -243.4M83.8 -230.2L86.2 -236.8M103.5 -222L106.5 -228.4M120 -207.8L126 -218.2M140.5 -200.7L144.5 -206.4M157.5 -187.7L162 -193M169.7 -169.7L178.2 -178.2M187.7 -157.5L193 -162M200.7 -140.5L206.4 -144.5M207.8 -120L218.2 -126M222 -103.5L228.4 -106.5M230.2 -83.8L236.8 -86.2M231.8 -62.1L243.4 -65.2M241.3 -42.5L248.2 -43.8M244.1 -21.4L251 -22M236 0L252 0M244.1 21.4L251 22M241.3 42.5L248.2 43.8M231.8 62.1L243.4 65.2M230.2 83.8L236.8 86.2M222 103.5L228.4 106.5M207.8 120L218.2 126M200.7 140.5L206.4 144.5M187.7 157.5L193 162M169.7 169.7L178.2 178.2M157.5 187.7L162 193M140.5 200.7L144.5 206.4M120 207.8L126 218.2M103.5 222L106.5 228.4M83.8 230.2L86.2 236.8M62.1 231.8L65.2 243.4M42.5 241.3L43.8 248.2M21.4 244.1L22 251M0 236L0 252M-21.4 244.1L-22 251M-42.5 241.3L-43.8 248.2M-62.1 231.8L-65.2 243.4M-83.8 230.2L-86.2 236.8M-103.5 222L-106.5 228.4M-120 207.8L-126 218.2M-140.5 200.7L-144.5 206.4M-157.5 187.7L-162 193M-169.7 169.7L-178.2 178.2M-187.7 157.5L-193 162M-200.7 140.5L-206.4 144.5M-207.8 120L-218.2 126M-222 103.5L-228.4 106.5M-230.2 83.8L-236.8 86.2M-231.8 62.1L-243.4 65.2M-241.3 42.5L-248.2 43.8M-244.1 21.4L-251 22M-236 0L-252 0M-244.1 -21.4L-251 -22M-241.3 -42.5L-248.2 -43.8M-231.8 -62.1L-243.4 -65.2M-230.2 -83.8L-236.8 -86.2M-222 -103.5L-228.4 -106.5M-207.8 -120L-218.2 -126M-200.7 -140.5L-206.4 -144.5M-187.7 -157.5L-193 -162M-169.7 -169.7L-178.2 -178.2M-157.5 -187.7L-162 -193M-140.5 -200.7L-144.5 -206.4M-120 -207.8L-126 -218.2M-103.5 -222L-106.5 -228.4M-83.8 -230.2L-86.2 -236.8M-62.1 -231.8L-65.2 -243.4M-42.5 -241.3L-43.8 -248.2M-21.4 -244.1L-22 -251" stroke="#c4c8cc" stroke-width="1.5"/><path d="M0 0L42.9 -103.5L0 -22Z" fill="#ffffff"/><path d="M0 0L42.9 -103.5L15.6 -15.6Z" fill="#a3a7ab"/><path d="M0 0L103.5 -42.9L15.6 -15.6Z" fill="#ffffff"/><path d="M0 0L103.5 -42.9L22 0Z" fill="#a3a7ab"/><path d="M0 0L103.5 42.9L22 0Z" fill="#ffffff"/><path d="M0 0L103.5 42.9L15.6 15.6Z" fill="#a3a7ab"/><path d="M0 0L42.9 103.5L15.6 15.6Z" fill="#ffffff"/><path d="M0 0L42.9 103.5L0 22Z" fill="#a3a7ab"/><path d="M0 0L-42.9 103.5L0 22Z" fill="#ffffff"/><path d="M0 0L-42.9 103.5L-15.6 15.6Z" fill="#a3a7ab"/><path d="M0 0L-103.5 42.9L-15.6 15.6Z" fill="#ffffff"/><path d="M0 0L-103.5 42.9L-22 0Z" fill="#a3a7ab"/><path d="M0 0L-103.5 -42.9L-22 0Z" fill="#ffffff"/><path d="M0 0L-103.5 -42.9L-15.6 -15.6Z" fill="#a3a7ab"/><path d="M0 0L-42.9 -103.5L-15.6 -15.6Z" fill="#ffffff"/><path d="M0 0L-42.9 -103.5L-0 -22Z" fill="#a3a7ab"/><path d="M0 0L116.7 -116.7L11.5 -27.7Z" fill="#ffffff"/><path d="M0 0L116.7 -116.7L27.7 -11.5Z" fill="#a3a7ab"/><path d="M0 0L116.7 116.7L27.7 11.5Z" fill="#ffffff"/><path d="M0 0L116.7 116.7L11.5 27.7Z" fill="#a3a7ab"/><path d="M0 0L-116.7 116.7L-11.5 27.7Z" fill="#ffffff"/><path d="M0 0L-116.7 116.7L-27.7 11.5Z" fill="#a3a7ab"/><path d="M0 0L-116.7 -116.7L-27.7 -11.5Z" fill="#ffffff"/><path d="M0 0L-116.7 -116.7L-11.5 -27.7Z" fill="#a3a7ab"/><path d="M0 0L0 -228L-15.3 -37Z" fill="#f2cb70"/><path d="M0 0L0 -228L15.3 -37Z" fill="#c99a3c"/><path d="M0 0L228 0L37 -15.3Z" fill="#ffffff"/><path d="M0 0L228 0L37 15.3Z" fill="#a3a7ab"/><path d="M0 0L0 228L15.3 37Z" fill="#ffffff"/><path d="M0 0L0 228L-15.3 37Z" fill="#a3a7ab"/><path d="M0 0L-228 0L-37 15.3Z" fill="#ffffff"/><path d="M0 0L-228 0L-37 -15.3Z" fill="#a3a7ab"/><circle r="13" fill="#f2cb70"/><circle r="5" fill="#0d253f"/><text x="0" y="-265" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#e4e7ea">N</text><text x="276" y="11" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#e4e7ea">E</text><text x="0" y="287" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#e4e7ea">S</text><text x="-276" y="11" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#e4e7ea">W</text></g></svg></div>
       <div class="wave-band to-foam" aria-hidden="true"><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 8 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 18 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg><svg viewBox="0 0 2880 70" preserveAspectRatio="none" focusable="false"><path d="M0 35 Q 180 26 360 35 T 720 35 T 1080 35 T 1440 35 T 1800 35 T 2160 35 T 2520 35 T 2880 35 V70 H0 Z"/></svg></div>
     </section>
 
-    <section class="section">
+    <section class="section docs-section">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow reveal">Preparation checklists</p>
-            <h2 class="reveal reveal-d1">Print, fill in,<br><em>bring along.</em></h2>
+        <ol class="how-strip reveal" role="list" aria-label="How to use these checklists">
+          <li><span>1</span><p><strong>Choose</strong> a checklist that matches what's on your mind.</p></li>
+          <li><span>2</span><p><strong>Print</strong> it, or read it on screen. Every page prints in large type.</p></li>
+          <li><span>3</span><p><strong>Bring it along</strong> to your conversation, and we'll go through it together.</p></li>
+        </ol>
+
+        <div class="doc-group" id="before">
+          <div class="doc-group-head reveal">
+            <span class="doc-group-num">01</span>
+            <h2>Before we meet<small>Get ready for your first conversation</small></h2>
           </div>
-          <p class="reveal reveal-d2">General educational resources. No personal information is collected on this website.</p>
-        </div>
-        <div class="doc-grid">
-          <article class="doc-card reveal">
-            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 18V6h22v12M13 34H8a3 3 0 0 1-3-3V21a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-5"/><path d="M13 28h22v14H13z"/></svg>
-            <p class="kicker">Printable checklist</p>
+          <div class="doc-grid">
+          <article class="doc-card reveal reveal-d0">
+            <span class="doc-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 10h32a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H22l-9 8v-8H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M14 20h20M14 26h12"/></svg></span>
+            <p class="kicker">Printable checklist · 1 page</p>
             <h3>Your first conversation</h3>
-            <p>A simple space for your goals, your questions and the information you already have.</p>
-            <a class="button button-sea" href="conversation-checklist.html">Open checklist </a>
+            <p>Your goals, worries and questions in one place, so nothing gets forgotten on the day.</p>
+            <a class="button button-sea" href="conversation-checklist.html">Open checklist<span class="sr-only">: Your first conversation</span></a>
           </article>
           <article class="doc-card reveal reveal-d1">
-            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="4"/><path d="M24 13v29M16 20h16M8 28c0 8 7 14 16 14s16-6 16-14M8 28l-3 3M8 28l4 1M40 28l3 3M40 28l-4 1"/></svg>
-            <p class="kicker">Printable checklist</p>
+            <span class="doc-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 12a3 3 0 0 1 3-3h10l4 5h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/></svg></span>
+            <p class="kicker">Printable checklist · 1 page</p>
+            <h3>Documents to bring along</h3>
+            <p>A tick-list of the statements and papers that help us understand where you are today.</p>
+            <a class="button button-sea" href="bring-checklist.html">Open checklist<span class="sr-only">: Documents to bring along</span></a>
+          </article>
+          </div>
+        </div>
+        <div class="doc-group" id="planning">
+          <div class="doc-group-head reveal">
+            <span class="doc-group-num">02</span>
+            <h2>Planning ahead<small>Check your bearings</small></h2>
+          </div>
+          <div class="doc-grid">
+          <article class="doc-card reveal reveal-d0">
+            <span class="doc-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M4 32h40M14 32a10 10 0 0 1 20 0M24 12v5M11 18l3 3M37 18l-3 3M6 39c4-2 8-2 12 0s8 2 12 0 8-2 12 0"/></svg></span>
+            <p class="kicker">Printable checklist · 2 pages</p>
+            <h3>Planning your retirement</h3>
+            <p>Questions about the life you'd like, your income and the savings you already have.</p>
+            <a class="button button-sea" href="retirement-checklist.html">Open checklist<span class="sr-only">: Planning your retirement</span></a>
+          </article>
+          <article class="doc-card reveal reveal-d1">
+            <span class="doc-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><path d="m24 10 5 14-5 14-5-14z"/><path d="M24 3v4M24 41v4M3 24h4M41 24h4"/></svg></span>
+            <p class="kicker">Printable checklist · 1 page</p>
+            <h3>Reviewing your investments</h3>
+            <p>What you own, what it costs and whether it still fits. Use one for each investment.</p>
+            <a class="button button-sea" href="investment-checklist.html">Open checklist<span class="sr-only">: Reviewing your investments</span></a>
+          </article>
+          <article class="doc-card reveal reveal-d2">
+            <span class="doc-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 6h24a2 2 0 0 1 2 2v34H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4zM8 38a4 4 0 0 1 4-4h26M16 14h14M16 20h14M16 26h8"/></svg></span>
+            <p class="kicker">Printable checklist · 1 page</p>
+            <h3>Before the tax year ends</h3>
+            <p>The allowances and paperwork worth checking before the end of February.</p>
+            <a class="button button-sea" href="tax-checklist.html">Open checklist<span class="sr-only">: Before the tax year ends</span></a>
+          </article>
+          </div>
+        </div>
+        <div class="doc-group" id="order">
+          <div class="doc-group-head reveal">
+            <span class="doc-group-num">03</span>
+            <h2>Leaving things in good order<small>Safe harbour for loved ones</small></h2>
+          </div>
+          <div class="doc-grid">
+          <article class="doc-card reveal reveal-d0">
+            <span class="doc-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="4"/><path d="M24 13v29M16 20h16M8 28c0 8 7 14 16 14s16-6 16-14M8 28l-3 3M8 28l4 1M40 28l3 3M40 28l-4 1"/></svg></span>
+            <p class="kicker">Printable checklist · 1 page</p>
             <h3>Preparing to discuss your will</h3>
             <p>Organise your thoughts before speaking to a qualified professional.</p>
-            <a class="button button-sea" href="will-checklist.html">Open checklist </a>
+            <a class="button button-sea" href="will-checklist.html">Open checklist<span class="sr-only">: Preparing to discuss your will</span></a>
           </article>
+          <article class="doc-card reveal reveal-d1">
+            <span class="doc-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M19 44 21 18h6l2 26M18 18h12M20 18l1-6h6l1 6M24 6v6M8 9l8 4M40 9l-8 4M14 44h20M22 26h4M22 33h4"/></svg></span>
+            <p class="kicker">Printable checklist · 2 pages</p>
+            <h3>Where to find my important papers</h3>
+            <p>A record of where your will, policies and accounts are kept, for the people you trust.</p>
+            <a class="button button-sea" href="papers-checklist.html">Open checklist<span class="sr-only">: Where to find my important papers</span></a>
+          </article>
+          </div>
         </div>
         <div class="placeholder-card reveal">
           <p class="eyebrow">Company forms &amp; official documents</p>
           <h3>Coming into harbour soon</h3>
-          <p>Approved client forms, disclosures and company documents will appear here once supplied. No official forms are available yet.</p>
+          <p>Approved client forms, disclosure documents and Fair Cape Finance's licensing details will appear here once supplied. No official forms are available yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-band">
+      <div class="wrap">
+        <h2 class="reveal">Ready to <em>talk it through?</em></h2>
+        <p class="reveal reveal-d1">Bring your checklist along. We'll go through it together, at your pace.</p>
+        <div class="button-row reveal reveal-d2">
+          <a class="button button-gold button-big" href="contact.html#book">Book a conversation </a>
+          <a class="button button-line" href="learn.html">Read our guides </a>
         </div>
       </div>
     </section>
@@ -153,6 +212,7 @@
             <a href="index.html">Home</a>
             <a href="services.html">Services</a>
             <a href="about.html">About</a>
+            <a href="articles.html">Articles</a>
             <a href="learn.html">Learn</a>
             <a href="documents.html">Documents</a>
             <a href="contact.html">Contact</a>
