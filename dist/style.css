@@ -183,8 +183,8 @@ html.js:not(.no-intro) .intro {
   color: var(--white); overflow: hidden; cursor: pointer;
   animation: intro-lift 1s var(--ease) 4.4s forwards;
 }
-html.js:not(.no-intro) body { overflow: hidden; }
-html.intro-done body { overflow: auto; }
+/* Lock scrolling only while the intro is actually playing */
+html.js:not(.no-intro):not(.intro-done) body { overflow: hidden; }
 .intro.is-leaving { animation: intro-lift .8s var(--ease) forwards !important; }
 @keyframes intro-lift { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 .intro-art { position: absolute; inset: 0; pointer-events: none; --horizon: 64%; }
